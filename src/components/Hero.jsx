@@ -3,7 +3,8 @@ import { Badge, Polaroid, Reveal } from './Scrapbook'
 
 export default function Hero() {
   return (
-    <section className="page-ruled pt-24 overflow-hidden">
+    <div className="bg-sky">
+    <section className="page-ruled torn pt-24 pb-20 overflow-hidden">
       <div className="container-page grid lg:grid-cols-2 gap-14 items-center">
         <Reveal>
           <div className="flex items-center gap-4">
@@ -35,7 +36,7 @@ export default function Hero() {
           />
         </div>
       </div>
-      <div className="welt welt-hell mt-6" aria-hidden="true" />
     </section>
+    </div>
   )
 }

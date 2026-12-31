@@ -25,7 +25,7 @@ export default function Countdown() {
   }, [])
 
   return (
-    <section className="bg-azure torn pt-10 pb-20">
+    <section className="bg-azure torn py-20">
       <div className="container-page text-center">
         {!timeLeft ? (
           <h2 className="text-5xl !text-white">Das Sommerlager läuft gerade! Wir sind im Lager – bis bald!</h2>

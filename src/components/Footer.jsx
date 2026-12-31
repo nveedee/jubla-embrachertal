@@ -10,7 +10,8 @@ const navLinks = [
 export default function Footer() {
   return (
     <footer className="bg-ink text-paper pb-8">
-      <div className="welt welt-dunkel bg-paper !mb-0" style={{ backgroundColor: '#FDFCF8' }} aria-hidden="true" />
+      {/* Jubla-Welt: genau einmal, über die ganze Breite (nicht kacheln) */}
+      <img src="/welt-dunkel.webp" alt="" width="2400" height="771" className="block w-full h-auto bg-paper -mb-px" />
       <div className="container-page grid gap-10 md:grid-cols-3 pt-4">
         <div>
           <Badge className="w-32 h-32 mb-4 -rotate-3" />

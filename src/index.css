@@ -53,16 +53,6 @@
   .btn-pink { @apply btn bg-pink text-white; }
   .btn-paper { @apply btn bg-paper text-ink; }
 
-  /* Silhouetten aus der Jubla-Welt als Übergang in eine blaue Fläche */
-  .welt {
-    height: clamp(120px, 19vw, 260px);
-    margin-bottom: -1px;
-    background: repeat-x bottom center / auto 100%;
-  }
-  .welt-hell { background-image: url('/welt-hell.webp'); }
-  .welt-mittel { background-image: url('/welt-mittel.webp'); }
-  .welt-dunkel { background-image: url('/welt-dunkel.webp'); }
-
   .link-pen { @apply underline decoration-wavy decoration-marker/60 underline-offset-4 hover:text-marker; }
 }
 

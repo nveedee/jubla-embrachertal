@@ -9,7 +9,8 @@ const stats = [
 
 export default function Stats() {
   return (
-    <section className="bg-sky pt-10">
+    <div className="bg-azure">
+    <section className="bg-sky torn py-20">
       <div className="container-page">
         <Heading center>Das sind wir</Heading>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-8">
@@ -22,7 +23,7 @@ export default function Stats() {
           ))}
         </div>
       </div>
-      <div className="welt welt-mittel mt-10" aria-hidden="true" />
     </section>
+    </div>
   )
 }
