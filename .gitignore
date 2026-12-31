@@ -3,3 +3,6 @@ dist/
 .idea/
 *.env
 .env.local
+# lokale Test-Uploads
+public/uploads/
+leiter-passwort.txt

@@ -1,8 +1,7 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { HiMenuAlt3, HiX } from 'react-icons/hi'
-import { Logo } from './Scrapbook'
-import { useBadgeSichtbar } from '../hooks/useBadgeSichtbar'
+import WanderLogo from './WanderLogo'
 
 const navLinks = [
   { label: 'Home', to: '/' },
@@ -17,25 +16,17 @@ const navLinks = [
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
   const { pathname } = useLocation()
-  // bei offenem Menü ist das grosse Logo verdeckt
-  const logoVersteckt = useBadgeSichtbar() && !menuOpen
+  const logoPlatz = useRef(null)
 
   useEffect(() => setMenuOpen(false), [pathname])
 
   return (
+    <>
     <nav className="fixed top-0 inset-x-0 z-50 bg-ink shadow-zettel border-b-4 border-sky">
       <div className="container-page h-16 flex items-center justify-between gap-4">
         <Link to="/" className="flex items-center">
-          {/* rutscht erst herein, wenn das grosse Logo aus dem Bild gescrollt ist */}
-          <span
-            aria-hidden="true"
-            className={`flex shrink-0 overflow-hidden transition-all duration-300 ease-out motion-reduce:transition-none ${
-              logoVersteckt ? 'w-0 opacity-0 -rotate-90' : 'w-14 mr-2 opacity-100'
-            }`}
-          >
-            <Logo className="w-14 h-14 shrink-0 rounded-full bg-white" />
-          </span>
-          <span className="font-title text-2xl text-white leading-none">Jubla<br className="sm:hidden" /> Embrachertal</span>
+          <span ref={logoPlatz} className="block h-12 shrink-0" />
+          <span className="font-title text-xl min-[360px]:text-2xl text-white leading-none">Jubla<br className="sm:hidden" /> Embrachertal</span>
         </Link>
 
         <div className="hidden lg:flex items-center gap-1">
@@ -76,5 +67,8 @@ export default function Navbar() {
         </div>
       )}
     </nav>
+    {/* nach der Kopfzeile, damit ihr Platz schon da ist. Bei offenem Menü gleich oben zeigen. */}
+    <WanderLogo platz={logoPlatz} immer={menuOpen} />
+    </>
   )
 }

@@ -9,7 +9,7 @@ const pages = [
   { to: '/lager', title: 'Sommerlager', desc: 'Abenteuer in den Bergen', img: '/fotos/foto1.png', rotate: 2, tape: 'pink' },
   { to: '/gruppenstunde', title: 'Gruppenstunde', desc: 'Spielen, lachen, Freunde finden', img: '/fotos/foto7.png', rotate: -2, tape: 'green' },
   { to: '/bilder', title: 'Bilder', desc: 'Unsere unvergesslichen Momente', img: '/fotos/foto10.png', rotate: 3, tape: 'blue' },
-  { to: '/team', title: 'Team', desc: 'Die Menschen hinter der Jubla', img: '/gruppenfoto.png', rotate: -1, tape: 'beige' },
+  { to: '/team', title: 'Team', desc: 'Die Menschen hinter der Jubla', img: '/Gruppenfoto.jpeg', rotate: -1, tape: 'beige' },
   { to: '/kontakt', title: 'Kontakt', desc: 'Fragen, Anmeldung, Infos', img: '/fotos/foto2.png', rotate: 2, tape: 'pink' },
 ]
 

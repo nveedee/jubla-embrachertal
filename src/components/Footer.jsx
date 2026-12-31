@@ -14,7 +14,7 @@ export default function Footer() {
       <JublaWelt />
       <div className="container-page grid gap-10 md:grid-cols-3 pt-4">
         <div>
-          <Badge className="w-32 h-32 mb-4 -rotate-3" />
+          <Badge fest className="w-32 h-32 mb-4 -rotate-3" />
           <p className="font-title text-4xl">Jubla Embrachertal</p>
           <p className="font-hand text-2xl text-sky mt-1">Lebensfreu(n)de erleben.</p>
           <p className="text-paper/70 text-sm mt-3">
@@ -41,6 +41,7 @@ export default function Footer() {
           <p><a href="mailto:infos@jublaembrachertal.ch" className="underline hover:text-sky">infos@jublaembrachertal.ch</a></p>
           <p>Teil der <a href="https://www.jubla.ch/" target="_blank" rel="noopener noreferrer" className="underline hover:text-sky">Jubla Schweiz</a></p>
           <p><a href="/Datenschutz_Embrachertal.pdf" target="_blank" rel="noopener noreferrer" className="underline hover:text-sky">Datenschutzerklärung</a></p>
+          <p><Link to="/leiter" className="underline hover:text-sky">Leiter-Login</Link></p>
         </div>
       </div>
       <p className="container-page mt-10 text-xs text-paper/50">

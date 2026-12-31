@@ -4,7 +4,6 @@ import { Heading, Paper, Tape, Reveal } from './Scrapbook'
 
 const contacts = [
   { name: 'Jil Grabner', role: 'Scharleitung', phone: '+41 79 451 35 81', whatsapp: 'https://wa.me/41794513581', image: 'jil.jpeg' },
-  { name: 'Noel von Däniken', role: 'Scharleitung', phone: '+41 76 544 40 95', whatsapp: 'https://wa.me/41765444095', image: 'noel.jpeg' },
   { name: 'Linus Kreis', role: 'Scharleitung', phone: '+41 76 574 82 23', whatsapp: 'https://wa.me/41765748223', image: 'linus.jpeg' },
 ]
 
@@ -13,7 +12,7 @@ export default function Contact() {
     <section className="page-ruled py-20">
       <div className="container-page">
         <Heading center note="Fragen, Ideen oder Anmeldungen – wir freuen uns auf deine Nachricht!">Melde dich bei uns!</Heading>
-        <div className="grid sm:grid-cols-3 gap-8 mb-16">
+        <div className="grid sm:grid-cols-2 gap-8 mb-16 max-w-2xl mx-auto">
           {contacts.map((p, i) => (
             <Reveal key={p.name} rotate={i % 2 ? 2 : -2} delay={i * 0.1}>
               <div className="relative bg-white p-4 shadow-zettel text-center">

@@ -12,6 +12,7 @@ import Bilder from './pages/Bilder'
 import TeamPage from './pages/Team'
 import Kontakt from './pages/Kontakt'
 import Anmeldung from './pages/Anmeldung'
+import Leiter from './pages/Leiter'
 import { useMobileAnimations } from './hooks/useMobileAnimations'
 
 function App() {
@@ -33,6 +34,7 @@ function App() {
             <Route path="/team" element={<TeamPage />} />
               <Route path="/kontakt" element={<Kontakt />} />
             <Route path="/anmeldung" element={<Anmeldung />} />
+            <Route path="/leiter" element={<Leiter />} />
           </Routes>
         </PageTransition>
         <Footer />

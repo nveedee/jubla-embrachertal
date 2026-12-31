@@ -12,7 +12,6 @@ const facts = [
 
 const contacts = [
   { name: 'Jil Grabner', phone: '+41 79 451 35 81', wa: 'https://wa.me/41794513581' },
-  { name: 'Noel von Däniken', phone: '+41 76 544 40 95', wa: 'https://wa.me/41765444095' },
   { name: 'Linus Kreis', phone: '+41 76 574 82 23', wa: 'https://wa.me/41765748223' },
 ]
 
@@ -53,11 +52,11 @@ export default function Gruppenstunde() {
 
           <Paper tape="pink" rotate={-1} className="page-ruled">
             <h2 className="text-4xl mb-2">Anmeldung</h2>
-            <p className="mb-6">Formular herunterladen, ausfüllen und per WhatsApp an Jil, Noel oder Linus senden.</p>
+            <p className="mb-6">Formular herunterladen, ausfüllen und per WhatsApp an Jil oder Linus senden.</p>
             <Steps steps={[
               'Anmeldeformular als PDF herunterladen',
               'Vollständig ausfüllen und unterschreiben',
-              'Per WhatsApp an Jil, Noel oder Linus senden',
+              'Per WhatsApp an Jil oder Linus senden',
             ]} />
             <a href="/Anmeldung-Gruppenstunde.pdf" download className="btn-ink mt-8"><HiDownload /> Formular herunterladen</a>
           </Paper>

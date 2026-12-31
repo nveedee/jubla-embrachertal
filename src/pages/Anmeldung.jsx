@@ -33,7 +33,7 @@ export default function Anmeldung() {
             <Steps steps={[
               'Lade das Anmeldeformular als PDF herunter',
               'Fülle es vollständig aus und unterschreibe es',
-              'Sende es per WhatsApp an Jil, Noel oder Linus',
+              'Sende es per WhatsApp an Jil oder Linus',
             ]} />
             <div className="flex flex-wrap gap-4 mt-8">
               <a href="/Anmeldung-Gruppenstunde.pdf" download className="btn-ink"><HiDownload /> Formular herunterladen</a>

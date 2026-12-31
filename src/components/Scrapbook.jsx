@@ -1,7 +1,6 @@
 // Bausteine für das Lagertagebuch: Klebstreifen, Polaroid, Zettel, Stempel.
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
-import { useMeldeSichtbarkeit } from '../hooks/useBadgeSichtbar'
 
 export function Reveal({ children, delay = 0, rotate = 0, className = '' }) {
   return (
@@ -113,11 +112,9 @@ export function Logo({ alt = '', className = '' }) {
 }
 
 /** Der Strubbelkopf aus unserem Logo als runder Aufkleber. */
-export function Badge({ className = '' }) {
-  const ref = useMeldeSichtbarkeit()
-
+export function Badge({ className = '', fest = false }) {
   return (
-    <span ref={ref} className={`grid place-items-center rounded-full bg-white ring-4 ring-sky shadow-lift ${className}`}>
+    <span data-badge={fest ? undefined : 'wandert'} className={`grid place-items-center rounded-full bg-white ring-4 ring-sky shadow-lift ${className}`}>
       <Logo alt="Logo Jubla Embrachertal" className="w-[96%] h-[96%]" />
     </span>
   )
