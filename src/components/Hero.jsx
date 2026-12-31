@@ -1,108 +1,41 @@
-import { useRef } from 'react'
-import { useNavigate } from 'react-router-dom'
-import { motion, useScroll, useTransform } from 'framer-motion'
+import { Link } from 'react-router-dom'
+import { Badge, Polaroid, Reveal } from './Scrapbook'
+
 export default function Hero() {
-  const containerRef = useRef(null)
-  const navigate = useNavigate()
-  const { scrollY } = useScroll()
-  const y = useTransform(scrollY, [0, 600], [0, 150])
-  const opacity = useTransform(scrollY, [0, 400], [1, 0])
-
   return (
-    <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Photo background with parallax */}
-      <motion.div className="absolute inset-0" style={{ y }}>
-        <img
-          src="/hero.jpg"
-          alt=""
-          className="absolute inset-0 w-full h-full object-cover object-center"
-        />
-        <div className="absolute inset-0 bg-black/45" />
-        <div className="absolute bottom-0 left-0 right-0 h-48 bg-gradient-to-t from-black/70 to-transparent" />
-      </motion.div>
+    <section className="page-ruled pt-24 overflow-hidden">
+      <div className="container-page grid lg:grid-cols-2 gap-14 items-center">
+        <Reveal>
+          <div className="flex items-center gap-4">
+            <Badge className="w-36 h-36 sm:w-44 sm:h-44 -rotate-6 shrink-0" />
+            <p className="font-hand font-bold text-3xl text-azure -rotate-3 leading-tight">Unser<br />Lagertagebuch</p>
+          </div>
+          <h1 className="text-6xl sm:text-8xl leading-[0.9] mt-6">
+            Jubla<br /><span className="text-azure">Embrachertal</span>
+          </h1>
+          <p className="font-hand font-bold text-4xl text-azure -rotate-2 mt-4">Lebensfreu(n)de erleben.</p>
+          <p className="text-lg max-w-md mt-4">
+            Abenteuer, Freundschaften und unvergessliche Erlebnisse für Kinder und Jugendliche.
+          </p>
+          <div className="flex flex-wrap gap-4 mt-8">
+            <Link to="/anmeldung" className="btn-pink">Jetzt anmelden</Link>
+            <Link to="/wer-sind-wir" className="btn-paper">Mehr erfahren</Link>
+          </div>
+        </Reveal>
 
-      {/* Floating particles */}
-      {[...Array(8)].map((_, i) => (
-        <motion.div
-          key={i}
-          className="absolute rounded-full bg-secondary/20 blur-sm"
-          style={{
-            width: 40 + i * 15,
-            height: 40 + i * 15,
-            left: `${10 + i * 12}%`,
-            bottom: `${15 + (i % 3) * 10}%`,
-          }}
-          animate={{ y: [0, -20, 0], opacity: [0.2, 0.5, 0.2] }}
-          transition={{ duration: 4 + i, delay: i * 0.5, repeat: Infinity }}
-        />
-      ))}
-
-      {/* Content */}
-      <motion.div
-        style={{ opacity }}
-        className="relative z-10 text-center px-4 max-w-5xl mx-auto"
-      >
-        {/* Main Title */}
-        <motion.h1
-          initial={{ opacity: 0, y: 50 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4, duration: 0.8, ease: 'easeOut' }}
-          className="font-heading font-black text-5xl md:text-7xl lg:text-8xl text-white leading-tight mb-4"
-          style={{ textShadow: '0 2px 20px rgba(0,0,0,0.5)' }}
-        >
-          Jubla{' '}
-          <span className="text-white">
-            Embrachertal
-          </span>
-        </motion.h1>
-
-        {/* Tagline */}
-        <motion.p
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.6, duration: 0.7 }}
-          className="font-heading font-semibold text-2xl md:text-3xl text-white/90 mb-6"
-          style={{ textShadow: '0 2px 20px rgba(0,0,0,0.5)' }}
-        >
-          Lebensfreu(n)de erleben.
-        </motion.p>
-
-        {/* Subtitle */}
-        <motion.p
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.8, duration: 0.7 }}
-          className="font-body text-lg md:text-xl text-white/70 mb-12 max-w-2xl mx-auto leading-relaxed"
-        >
-          Abenteuer, Freundschaften und unvergessliche Erlebnisse
-          für Kinder und Jugendliche.
-        </motion.p>
-
-        {/* CTA Buttons */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.0, duration: 0.7 }}
-          className="flex flex-col sm:flex-row gap-4 justify-center items-center"
-        >
-          <motion.button
-            whileHover={{ scale: 1.05, rotate: -2 }}
-            whileTap={{ scale: 0.97 }}
-            onClick={() => navigate('/anmeldung')}
-            className="bg-earth hover:bg-earth-dark text-white font-heading font-bold text-lg px-8 py-4 rounded-full shadow-sticker transition-all duration-200"
-          >
-            Jetzt anmelden ✦
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.97 }}
-            onClick={() => navigate('/wer-sind-wir')}
-            className="btn-secondary text-base"
-          >
-            Mehr erfahren
-          </motion.button>
-        </motion.div>
-      </motion.div>
+        <div className="relative max-w-lg w-full mx-auto">
+          <Polaroid src="/hero.jpg" alt="Lagerfeuer am Abend" caption="ab ans Feuer!" rotate={2} tape="pink" />
+          <Polaroid
+            src="/fotos/foto5.png" alt="Gruppe im Sommerlager" caption="wir im Lager"
+            rotate={-6} tape="green" delay={0.2} className="w-1/2 mt-1 -ml-2 relative"
+          />
+          <Polaroid
+            src="/fotos/foto9.png" alt="Lagerhaus im Sommerlager" caption="unser Zuhause auf Zeit"
+            rotate={5} tape="blue" delay={0.35} className="w-1/2 absolute right-0 -bottom-6"
+          />
+        </div>
+      </div>
+      <div className="welt welt-hell mt-6" aria-hidden="true" />
     </section>
   )
 }
