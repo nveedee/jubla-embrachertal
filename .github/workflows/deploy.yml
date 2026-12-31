@@ -1,0 +1,58 @@
+# Baut die Website und lädt sie nach jedem Push auf main zu Metanet hoch.
+# Braucht die Secrets FTP_SERVER, FTP_USERNAME und FTP_PASSWORD
+# (GitHub: Settings → Secrets and variables → Actions).
+# Auf dem Server wird nichts gelöscht.
+name: Website veröffentlichen
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      FTP_SERVER: ${{ secrets.FTP_SERVER }}
+      FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+      LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm run build
+
+      - name: Hochladen (FTPS)
+        run: |
+          if [ -z "$FTP_SERVER" ] || [ -z "$FTP_USERNAME" ] || [ -z "$LFTP_PASSWORD" ]; then
+            echo "::warning::FTP-Secrets fehlen – es wurde nichts hochgeladen."
+            exit 0
+          fi
+          sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+          # index.html zuletzt, damit sie nie auf Dateien zeigt, die noch fehlen.
+          # "cd httpdocs" darf scheitern: dann startet das FTP-Konto schon in httpdocs.
+          lftp <<LFTP
+          set cmd:fail-exit true
+          set ftp:ssl-force true
+          set ftp:ssl-protect-data true
+          set net:max-retries 2
+          set net:timeout 20
+          open --env-password -u "$FTP_USERNAME" "$FTP_SERVER"
+          set cmd:fail-exit false
+          cd httpdocs
+          set cmd:fail-exit true
+          mirror --reverse --verbose --exclude-glob index.html dist/ ./
+          put dist/index.html -o index.html
+          LFTP
