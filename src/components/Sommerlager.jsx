@@ -22,7 +22,7 @@ const leaders = [
 
 export default function Sommerlager() {
   return (
-    <section className="page-grid py-20">
+    <section className="page-ruled py-20">
       <div className="container-page space-y-16">
         <div className="text-center max-w-2xl mx-auto">
           <Stamp className="mb-5">Anmeldung offen</Stamp>

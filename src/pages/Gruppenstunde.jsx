@@ -28,7 +28,7 @@ export default function Gruppenstunde() {
     <main>
       <PageHeader title="Gruppenstunde" subtitle="Alle zwei Wochen zusammen spielen, lachen und Freunde finden." image="/fotos/foto7.png" />
 
-      <section className="page-grid py-20">
+      <section className="page-ruled py-20">
         <div className="container-page space-y-16">
           <div className="grid sm:grid-cols-3 gap-8">
             {facts.map((f, i) => (

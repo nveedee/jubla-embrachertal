@@ -1,0 +1,74 @@
+{
+  "mann-koerper": {
+    "x": 145,
+    "y": 408,
+    "width": 248,
+    "height": 420
+  },
+  "mann-kopf": {
+    "x": 260,
+    "y": 398,
+    "width": 80,
+    "height": 76
+  },
+  "bub-koerper": {
+    "x": 422,
+    "y": 533,
+    "width": 131,
+    "height": 295
+  },
+  "bub-kopf": {
+    "x": 477,
+    "y": 490,
+    "width": 54,
+    "height": 68
+  },
+  "maedchen-koerper": {
+    "x": 560,
+    "y": 562,
+    "width": 256,
+    "height": 284
+  },
+  "maedchen-kopf": {
+    "x": 572,
+    "y": 518,
+    "width": 64,
+    "height": 82
+  },
+  "ruderer-1": {
+    "x": 1001,
+    "y": 574,
+    "width": 156,
+    "height": 241
+  },
+  "ruderer-2": {
+    "x": 1318,
+    "y": 558,
+    "width": 323,
+    "height": 257
+  },
+  "saege": {
+    "x": 2121,
+    "y": 578,
+    "width": 84,
+    "height": 47
+  },
+  "faehnli-1": {
+    "x": 54,
+    "y": 306,
+    "width": 42,
+    "height": 39
+  },
+  "faehnli-2": {
+    "x": 210,
+    "y": 287,
+    "width": 61,
+    "height": 42
+  },
+  "baum": {
+    "x": 2086,
+    "y": 62,
+    "width": 330,
+    "height": 674
+  }
+}

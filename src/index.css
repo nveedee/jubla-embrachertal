@@ -61,19 +61,39 @@
 }
 
 /* ---- Jubla-Welt: alles bewegt sich nur ein kleines bisschen ---- */
-.welt-ruderer-1 { transform-origin: 1050px 752px; animation: rudern 3.2s ease-in-out infinite; }
-.welt-ruderer-2 { transform-origin: 1400px 752px; animation: rudern 3.2s ease-in-out -.5s infinite; }
+.welt-ruderer-1 { transform-origin: 1050px 800px; animation: rudern 3.2s ease-in-out infinite; }
+.welt-ruderer-2 { transform-origin: 1400px 800px; animation: rudern 3.2s ease-in-out -.5s infinite; }
+.welt-saege     { animation: saegen 1.8s ease-in-out infinite; }
 .welt-faehnli-1 { transform-origin: 52px 325px; animation: wehen 2.4s ease-in-out infinite; }
 .welt-faehnli-2 { transform-origin: 208px 308px; animation: wehen 2.4s ease-in-out -.8s infinite; }
-.welt-baum      { transform-origin: 2330px 600px; animation: wiegen 7s ease-in-out infinite; }
-.welt-vogel     { animation: fliegen 14s ease-in-out infinite; }
-.welt-fluegel   { animation: flattern 1.1s ease-in-out infinite; }
+.welt-baum      { transform-origin: 2320px 726px; animation: wiegen 8s ease-in-out infinite; }
 
-@keyframes rudern   { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(3deg); } }
+/* Wanderer: Oberkörper wiegt kaum, die Köpfe nicken beim Reden */
+.welt-mann          { transform-origin: 260px 815px; animation: plaudern 4s ease-in-out infinite; }
+.welt-bub           { transform-origin: 487px 815px; animation: plaudern 4.6s ease-in-out -1.5s infinite; }
+.welt-maedchen      { transform-origin: 625px 815px; animation: plaudern 5.2s ease-in-out -3s infinite; }
+.welt-mann-kopf     { transform-origin: 283px 459px; animation: nicken 2s ease-in-out infinite; }
+.welt-bub-kopf      { transform-origin: 501px 545px; animation: nicken 2.6s ease-in-out -1s infinite; }
+.welt-maedchen-kopf { transform-origin: 605px 574px; animation: nicken 3s ease-in-out -2s infinite; }
+
+.welt-blase     { transform-origin: 338px 412px; }
+.welt-blase-pop { transform-origin: 338px 412px; animation: blase 9s ease-in-out infinite; }
+/* auf dem Handy grösser, sonst ist der Text nicht lesbar */
+@media (max-width: 1023px) { .welt-blase { transform: scale(1.5); } }
+@media (max-width: 639px)  { .welt-blase { transform: scale(2.4); } }
+
+@keyframes rudern   { 0%, 100% { transform: rotate(-1.5deg); } 50% { transform: rotate(2deg); } }
+@keyframes saegen   { 0%, 100% { transform: translate(-5px, 2px); } 50% { transform: translate(5px, -2px); } }
 @keyframes wehen    { 0%, 100% { transform: skewY(-4deg) scaleX(1); } 50% { transform: skewY(5deg) scaleX(.9); } }
-@keyframes wiegen   { 0%, 100% { transform: rotate(-.5deg); } 50% { transform: rotate(.6deg); } }
-@keyframes fliegen  { 0%, 100% { transform: translate(-30px, 6px); } 50% { transform: translate(40px, -16px); } }
-@keyframes flattern { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(.45); } }
+@keyframes wiegen   { 0%, 100% { transform: rotate(-.3deg); } 50% { transform: rotate(.35deg); } }
+@keyframes plaudern { 0%, 100% { transform: rotate(-.45deg); } 50% { transform: rotate(.6deg); } }
+@keyframes nicken   { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2.5deg); } }
+@keyframes blase {
+  0%, 4%    { opacity: 0; transform: scale(.6); }
+  9%        { opacity: 1; transform: scale(1.06); }
+  12%, 88%  { opacity: 1; transform: scale(1); }
+  94%, 100% { opacity: 0; transform: scale(.9); }
+}
 
 @media (prefers-reduced-motion: reduce) {
   [class^='welt-'] { animation: none; }

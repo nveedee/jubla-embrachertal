@@ -39,7 +39,7 @@ export default function Gallery() {
   const step = (d) => setIndex((i) => (i + d + photos.length) % photos.length)
 
   return (
-    <section className="page-grid py-20">
+    <section className="page-ruled py-20">
       <div className="container-page">
         <div className="columns-1 sm:columns-2 lg:columns-3 gap-8">
           {photos.map((src, i) => (

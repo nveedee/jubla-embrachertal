@@ -16,7 +16,7 @@ export default function Anmeldung() {
     <main>
       <PageHeader title="Anmeldung" subtitle="Jetzt anmelden und Teil der Jubla Embrachertal werden!" />
 
-      <section className="page-grid py-20">
+      <section className="page-ruled py-20">
         <div className="container-page !max-w-4xl space-y-14">
           <Paper tape="beige" rotate={-1} className="page-ruled">
             <p className="font-hand text-2xl text-marker">Ganzjährig</p>
