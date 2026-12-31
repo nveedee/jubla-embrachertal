@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { Reveal } from './Scrapbook'
 
 const LAGER_DATE = new Date('2027-07-10T08:00:00')
+const LAGER_ENDE = new Date('2027-07-17T18:00:00')
 
 function getTimeLeft() {
   const diff = LAGER_DATE - new Date()
@@ -28,7 +29,9 @@ export default function Countdown() {
     <section className="bg-azure torn py-20">
       <div className="container-page text-center">
         {!timeLeft ? (
-          <h2 className="text-5xl !text-white">Das Sommerlager läuft gerade! Wir sind im Lager – bis bald!</h2>
+          <h2 className="text-5xl !text-white">
+            {new Date() < LAGER_ENDE ? 'Das Sommerlager läuft gerade! Wir sind im Lager – bis bald!' : 'Schön wars im Sommerlager 2027!'}
+          </h2>
         ) : (
           <>
             <h2 className="text-5xl md:text-6xl !text-white mb-3">Noch so lange bis zum Lager!</h2>

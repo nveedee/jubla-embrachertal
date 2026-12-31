@@ -3,13 +3,7 @@ import { HiDownload } from 'react-icons/hi'
 import { FaWhatsapp } from 'react-icons/fa'
 import PageHeader from '../components/PageHeader'
 import { Paper, Steps } from '../components/Scrapbook'
-
-const groups = [
-  { name: 'Jublinis', age: '1. Kindergarten – 1. Klasse', note: 'Nach Absprache früher möglich' },
-  { name: 'Wildi Füchsli', age: '2. – 5. Klasse', note: 'Mädchengruppe' },
-  { name: 'Kaugummischlangä', age: '2. – 5. Klasse', note: 'Jungsgruppe' },
-  { name: '15ner', age: '6. Klasse – 3. Oberstufe', note: '' },
-]
+import { groups } from '../data/gruppen'
 
 export default function Anmeldung() {
   return (
@@ -21,8 +15,8 @@ export default function Anmeldung() {
           <Paper tape="beige" rotate={-1} className="page-ruled">
             <p className="font-hand text-2xl text-marker">Ganzjährig</p>
             <h2 className="text-4xl sm:text-5xl mb-2">Anmeldung Gruppenstunde</h2>
-            <p className="mb-5">Einmal im Monat gemeinsam spielen, lachen und neue Freunde finden.</p>
-            <p className="font-hand text-3xl text-ink mb-8">1× pro Monat, 14:00 – 16:00 Uhr · CHF 50.– Jahresbeitrag · Alle willkommen, kein Glauben nötig</p>
+            <p className="mb-5">Alle zwei Wochen gemeinsam spielen, lachen und neue Freunde finden.</p>
+            <p className="font-hand text-3xl text-ink mb-8">Samstags, 14:00 – 16:00 Uhr · CHF 50.– Jahresbeitrag · Alle willkommen, kein Glauben nötig</p>
 
             <h3 className="text-3xl mb-3">Unsere Gruppen</h3>
             <ul className="mb-8">
@@ -42,16 +36,16 @@ export default function Anmeldung() {
               'Sende es per WhatsApp an Jil, Noel oder Linus',
             ]} />
             <div className="flex flex-wrap gap-4 mt-8">
-              <a href="/Anmeldung-Gruppenstunde-Stand-2026-Google-Docs.pdf" download className="btn-ink"><HiDownload /> Formular herunterladen</a>
+              <a href="/Anmeldung-Gruppenstunde.pdf" download className="btn-ink"><HiDownload /> Formular herunterladen</a>
               <a href="https://wa.me/41794513581" target="_blank" rel="noopener noreferrer" className="btn bg-[#1F8F4E] text-white"><FaWhatsapp /> WhatsApp</a>
             </div>
           </Paper>
 
           <Paper tape="pink" rotate={1} tone="bg-mist">
-            <p className="font-hand text-2xl text-marker">11. – 18. Juli 2026</p>
-            <h2 className="text-4xl mb-2">Anmeldung Sommerlager 2026</h2>
-            <p className="mb-6">Sedrun, Graubünden – Ustria Planatsch. Anmeldeschluss 20. Juni 2026.</p>
-            <Link to="/lager" className="btn-paper">Zur Sola-Anmeldung →</Link>
+            <p className="font-hand text-2xl text-marker">10. – 17. Juli 2027</p>
+            <h2 className="text-4xl mb-2">Sommerlager 2027</h2>
+            <p className="mb-6">Der Lagerort wird noch bekannt gegeben. Das Anmeldeformular folgt.</p>
+            <Link to="/lager" className="btn-paper">Zum Sommerlager →</Link>
           </Paper>
         </div>
       </section>

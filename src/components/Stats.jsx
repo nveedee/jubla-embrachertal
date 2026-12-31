@@ -1,8 +1,11 @@
 import { Heading, Paper } from './Scrapbook'
+import team from '../data/team.json'
+
+const leitende = team.filter((p) => p.group !== 'Präses').length
 
 const stats = [
   { value: 30, label: 'Teilnehmer', desc: 'aktive Mitglieder', tone: 'bg-white', rotate: -3 },
-  { value: 17, label: 'Leitende', desc: 'engagierte Leitpersonen', tone: 'bg-blush', rotate: 2 },
+  { value: leitende, label: 'Leitende', desc: 'engagierte Leitpersonen', tone: 'bg-blush', rotate: 2 },
   { value: 20, label: 'Sommerlager', desc: 'unvergessliche Erlebnisse', tone: 'bg-white', rotate: -2 },
   { value: 1, label: 'Lager pro Jahr', desc: 'das grosse Sommerlager', tone: 'bg-blush', rotate: 3 },
 ]

@@ -2,14 +2,7 @@ import { HiDownload, HiPhone } from 'react-icons/hi'
 import { FaWhatsapp } from 'react-icons/fa'
 import PageHeader from '../components/PageHeader'
 import { Heading, Paper, Polaroid, Steps } from '../components/Scrapbook'
-
-const groups = [
-  { name: 'Jublinis', age: '1. Kindergarten – 1. Klasse', note: 'Nach Absprache früher möglich', leaders: ['Tina', 'Noel', 'Nina'], photo: '/fotos/foto1.png', rotate: -2, tape: 'blue' },
-  { name: 'Wülchli', age: '2. – 5. Klasse', note: 'Mädchengruppe', leaders: ['Valentina', 'Seraina', 'Jay'], photo: '/fotos/foto2.png', rotate: 2, tape: 'green' },
-  { name: 'Glitzer Füchsli', age: '2. – 5. Klasse', note: 'Mädchengruppe', leaders: ['Livia', 'Jil', 'Yannis'], photo: '/fotos/foto5.png', rotate: -1, tape: 'pink' },
-  { name: 'Kaugummischlangä', age: '2. – 5. Klasse', note: 'Jungsgruppe', leaders: ['Lars', 'Matteo', 'Marlon G.'], photo: '/fotos/foto7.png', rotate: 2, tape: 'beige' },
-  { name: '15ner', age: '6. Klasse – 3. Oberstufe', note: 'Für junge Jugendliche', leaders: ['Melvin', 'Linus', 'Robin', 'Alisha', 'Marlon'], photo: '/fotos/foto10.png', rotate: -2, tape: 'green' },
-]
+import { groups } from '../data/gruppen'
 
 const facts = [
   { title: 'Alle 2 Wochen', sub: 'Samstag, 14:00 – 16:00 Uhr', tone: 'bg-mist' },
@@ -66,7 +59,7 @@ export default function Gruppenstunde() {
               'Vollständig ausfüllen und unterschreiben',
               'Per WhatsApp an Jil, Noel oder Linus senden',
             ]} />
-            <a href="/Anmeldung-Gruppenstunde-Stand-2026-Google-Docs.pdf" download className="btn-ink mt-8"><HiDownload /> Formular herunterladen</a>
+            <a href="/Anmeldung-Gruppenstunde.pdf" download className="btn-ink mt-8"><HiDownload /> Formular herunterladen</a>
           </Paper>
 
           <Paper tape="blue" rotate={1}>

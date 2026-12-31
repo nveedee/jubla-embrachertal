@@ -1,12 +1,12 @@
 import { Link } from 'react-router-dom'
-import { HiDownload, HiMail, HiPhone } from 'react-icons/hi'
-import { Heading, Paper, Polaroid, Stamp, Steps } from './Scrapbook'
+import { HiMail, HiPhone } from 'react-icons/hi'
+import { Heading, Paper, Polaroid, Stamp } from './Scrapbook'
 
 const keyInfo = [
   { label: 'Datum', value: '10. – 17. Juli 2027', sub: 'Samstag bis Samstag' },
   { label: 'Ort', value: 'Wird noch bekannt gegeben', sub: '' },
   { label: 'Kosten', value: 'Fr. 260.–', sub: 'Geschwister je Fr. 240.–' },
-  { label: 'Alter', value: '1. Klasse – 17 Jahre', sub: 'Beschränkte Anzahl Plätze' },
+  { label: 'Alter', value: '1. Klasse – 3. Oberstufe', sub: 'Beschränkte Anzahl Plätze' },
 ]
 
 const features = [
@@ -25,7 +25,7 @@ export default function Sommerlager() {
     <section className="page-ruled py-20">
       <div className="container-page space-y-16">
         <div className="text-center max-w-2xl mx-auto">
-          <Stamp className="mb-5">Anmeldung offen</Stamp>
+          <Stamp className="mb-5">Anmeldung folgt</Stamp>
           <Heading center>Sommerlager 2027</Heading>
           <p className="text-lg mb-3">
             Unser Sommerlager 2026 war ein riesiges Abenteuer – wir haben zusammen gelacht,
@@ -33,7 +33,7 @@ export default function Sommerlager() {
           </p>
           <p className="text-lg">
             Jetzt geht es in die nächste Runde! Das Sommerlager 2027 steht vor der Tür –
-            sichere dir jetzt deinen Platz und sei dabei!
+            merk dir die Woche schon jetzt und sei dabei!
           </p>
         </div>
 
@@ -58,34 +58,29 @@ export default function Sommerlager() {
         </div>
 
         <Paper tape="pink" rotate={1}>
-          <p className="font-hand text-2xl text-marker">Anmeldeschluss 20. Juni 2026</p>
-          <h3 className="text-4xl mb-5">So meldest du dich an</h3>
-          <Steps steps={[
-            'Lade das Anmeldeformular als PDF herunter',
-            'Fülle es vollständig aus und unterschreibe es',
-            'Scanne es ein und sende es per E-Mail zurück',
-          ]} />
-          <div className="flex flex-wrap gap-4 mt-8">
-            <a href="/Anmeldung_Sola26.pdf" download className="btn-ink"><HiDownload /> Anmeldung herunterladen</a>
-            <a href="mailto:mia-sollberger@bluewin.ch?subject=Anmeldung Sommerlager 2026" className="btn-paper"><HiMail /> Per Mail senden</a>
-          </div>
+          <p className="font-hand text-2xl text-marker">Anmeldung folgt</p>
+          <h3 className="text-4xl mb-3">So meldest du dich an</h3>
+          <p className="mb-5">
+            Das Anmeldeformular für 2027 ist noch in Arbeit. Sobald es bereit ist, findest du es hier.
+            Du willst nichts verpassen? Schreib uns!
+          </p>
+          <a href="mailto:mia-sollberger@bluewin.ch?subject=Interesse Sommerlager 2027" className="btn-ink"><HiMail /> Interesse melden</a>
         </Paper>
 
         <div className="grid md:grid-cols-2 gap-8">
           <Paper tape="blue" rotate={-2} tone="bg-mist">
             <p className="font-hand text-2xl text-marker">Für Neulinge</p>
             <h4 className="text-3xl mb-2">Schnupper-Sommerlager</h4>
-            <p className="font-bold">Sa. 09. – So. 10. Mai 2026 (14:00 – 10:00 Uhr)</p>
+            <p className="font-bold">Datum 2027 wird noch bekannt gegeben</p>
             <p className="mb-4">Ein actionreiches Wochenende, um herauszufinden wie es ist, nicht zuhause zu schlafen.</p>
             <a href="tel:+41794513581" className="inline-flex items-center gap-2 font-bold link-pen"><HiPhone /> Jil Grabner – 079 451 35 81</a>
           </Paper>
           <Paper tape="green" rotate={2} tone="bg-mist">
             <p className="font-hand text-2xl text-marker">Obligatorisch – nicht vergessen!</p>
             <h4 className="text-3xl mb-2">Infoabend</h4>
-            <p className="font-bold">04. Juni 2026, 19:30 Uhr</p>
-            <p>Kath. Kirchenzentrum Embrach, Steinackerweg 22</p>
+            <p className="font-bold">Datum 2027 wird noch bekannt gegeben</p>
             <p>Für alle angemeldeten Kinder und deren Eltern.</p>
-            <p className="font-hand text-2xl mt-3">Abgabe der Sola-Infozeitung</p>
+            <p className="font-hand text-2xl mt-3">Mit Abgabe der Sola-Infozeitung</p>
           </Paper>
         </div>
 
