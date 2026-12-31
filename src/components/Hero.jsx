@@ -9,7 +9,7 @@ export default function Hero() {
         <Reveal>
           <div className="flex items-center gap-4">
             <Badge className="w-36 h-36 sm:w-44 sm:h-44 -rotate-6 shrink-0" />
-            <p className="font-hand font-bold text-3xl text-azure -rotate-3 leading-tight">Unser<br />Lagertagebuch</p>
+            <p className="font-hand font-bold text-3xl text-azure -rotate-3 leading-tight">Hoi<br />zäme!</p>
           </div>
           <h1 className="text-6xl sm:text-8xl leading-[0.9] mt-6">
             Jubla<br /><span className="text-azure">Embrachertal</span>
