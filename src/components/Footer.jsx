@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { FaInstagram } from 'react-icons/fa'
 import { Badge } from './Scrapbook'
+import JublaWelt from './JublaWelt'
 
 const navLinks = [
   ['Wer sind wir?', '/wer-sind-wir'], ['Lager', '/lager'], ['Gruppenstunde', '/gruppenstunde'],
@@ -10,8 +11,7 @@ const navLinks = [
 export default function Footer() {
   return (
     <footer className="bg-ink text-paper pb-8">
-      {/* Jubla-Welt: genau einmal, über die ganze Breite (nicht kacheln) */}
-      <img src="/welt-dunkel.webp" alt="" width="2400" height="771" className="block w-full h-auto bg-paper -mb-px" />
+      <JublaWelt />
       <div className="container-page grid gap-10 md:grid-cols-3 pt-4">
         <div>
           <Badge className="w-32 h-32 mb-4 -rotate-3" />

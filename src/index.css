@@ -59,3 +59,22 @@
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* ---- Jubla-Welt: alles bewegt sich nur ein kleines bisschen ---- */
+.welt-ruderer-1 { transform-origin: 1050px 752px; animation: rudern 3.2s ease-in-out infinite; }
+.welt-ruderer-2 { transform-origin: 1400px 752px; animation: rudern 3.2s ease-in-out -.5s infinite; }
+.welt-faehnli-1 { transform-origin: 52px 325px; animation: wehen 2.4s ease-in-out infinite; }
+.welt-faehnli-2 { transform-origin: 208px 308px; animation: wehen 2.4s ease-in-out -.8s infinite; }
+.welt-baum      { transform-origin: 2330px 600px; animation: wiegen 7s ease-in-out infinite; }
+.welt-vogel     { animation: fliegen 14s ease-in-out infinite; }
+.welt-fluegel   { animation: flattern 1.1s ease-in-out infinite; }
+
+@keyframes rudern   { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(3deg); } }
+@keyframes wehen    { 0%, 100% { transform: skewY(-4deg) scaleX(1); } 50% { transform: skewY(5deg) scaleX(.9); } }
+@keyframes wiegen   { 0%, 100% { transform: rotate(-.5deg); } 50% { transform: rotate(.6deg); } }
+@keyframes fliegen  { 0%, 100% { transform: translate(-30px, 6px); } 50% { transform: translate(40px, -16px); } }
+@keyframes flattern { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(.45); } }
+
+@media (prefers-reduced-motion: reduce) {
+  [class^='welt-'] { animation: none; }
+}
