@@ -2,8 +2,8 @@ import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { Reveal } from './Scrapbook'
 
-const LAGER_DATE = new Date('2027-07-10T08:00:00')
-const LAGER_ENDE = new Date('2027-07-17T18:00:00')
+const LAGER_DATE = new Date('2027-07-17T08:00:00')
+const LAGER_ENDE = new Date('2027-07-24T18:00:00')
 
 function getTimeLeft() {
   const diff = LAGER_DATE - new Date()
@@ -35,7 +35,7 @@ export default function Countdown() {
         ) : (
           <>
             <h2 className="text-5xl md:text-6xl !text-white mb-3">Noch so lange bis zum Lager!</h2>
-            <p className="font-hand text-3xl text-white mb-10">10. – 17. Juli 2027 · Ort wird noch bekannt gegeben</p>
+            <p className="font-hand text-3xl text-white mb-10">17. – 24. Juli 2027 · Ort wird noch bekannt gegeben</p>
             <div className="flex flex-wrap justify-center gap-4 sm:gap-8">
               {Object.entries(timeLeft).map(([label, value], i) => (
                 <Reveal key={label} rotate={i % 2 ? 3 : -3} delay={i * 0.08}>

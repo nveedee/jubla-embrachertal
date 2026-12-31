@@ -42,7 +42,7 @@ export default function Anmeldung() {
           </Paper>
 
           <Paper tape="pink" rotate={1} tone="bg-mist">
-            <p className="font-hand text-2xl text-marker">10. – 17. Juli 2027</p>
+            <p className="font-hand text-2xl text-marker">17. – 24. Juli 2027</p>
             <h2 className="text-4xl mb-2">Sommerlager 2027</h2>
             <p className="mb-6">Der Lagerort wird noch bekannt gegeben. Das Anmeldeformular folgt.</p>
             <Link to="/lager" className="btn-paper">Zum Sommerlager →</Link>

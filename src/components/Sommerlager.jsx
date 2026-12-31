@@ -3,7 +3,7 @@ import { HiMail, HiPhone } from 'react-icons/hi'
 import { Heading, Paper, Polaroid, Stamp } from './Scrapbook'
 
 const keyInfo = [
-  { label: 'Datum', value: '10. – 17. Juli 2027', sub: 'Samstag bis Samstag' },
+  { label: 'Datum', value: '17. – 24. Juli 2027', sub: 'Samstag bis Samstag' },
   { label: 'Ort', value: 'Wird noch bekannt gegeben', sub: '' },
   { label: 'Kosten', value: 'Fr. 260.–', sub: 'Geschwister je Fr. 240.–' },
   { label: 'Alter', value: '1. Klasse – 3. Oberstufe', sub: 'Beschränkte Anzahl Plätze' },

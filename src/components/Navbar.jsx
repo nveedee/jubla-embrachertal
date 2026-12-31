@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { HiMenuAlt3, HiX } from 'react-icons/hi'
+import { Logo } from './Scrapbook'
 
 const navLinks = [
   { label: 'Home', to: '/' },
@@ -22,7 +23,7 @@ export default function Navbar() {
     <nav className="fixed top-0 inset-x-0 z-50 bg-ink shadow-paper border-b-4 border-sky">
       <div className="container-page h-16 flex items-center justify-between gap-4">
         <Link to="/" className="flex items-center gap-2">
-          <img src="/logo.png" alt="" className="w-14 h-14 rounded-full bg-white object-contain" />
+          <Logo className="w-14 h-14 rounded-full bg-white" />
           <span className="font-title text-2xl text-white leading-none">Jubla<br className="sm:hidden" /> Embrachertal</span>
         </Link>
 

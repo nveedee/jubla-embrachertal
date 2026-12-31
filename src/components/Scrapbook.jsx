@@ -68,11 +68,25 @@ export function Stamp({ children, className = '' }) {
   )
 }
 
+/** Unser Logo – der Strubbelkopf blinzelt ab und zu. Koordinaten = Pixel in logo.png. */
+export function Logo({ alt = '', className = '' }) {
+  return (
+    <span className={`relative inline-block ${className}`}>
+      <img src="/logo.png" alt={alt} className="w-full h-full object-contain" />
+      <svg viewBox="0 0 1024 1024" aria-hidden="true" className="logo-blinzeln absolute inset-0 w-full h-full">
+        {/* Augenlid: deckt das offene Auge ab und zeichnet es geschlossen */}
+        <path d="M317 367L322 344L338 314L362 291L388 280L402 290Q441 306 443 348Q440 392 390 401Q346 401 317 367Z" fill="#fff" />
+        <path d="M320 364Q374 398 434 345" fill="none" stroke="#000" strokeWidth="12" strokeLinecap="round" />
+      </svg>
+    </span>
+  )
+}
+
 /** Der Strubbelkopf aus unserem Logo als runder Aufkleber. */
 export function Badge({ className = '' }) {
   return (
     <span className={`grid place-items-center rounded-full bg-white ring-4 ring-sky shadow-lift ${className}`}>
-      <img src="/logo.png" alt="Logo Jubla Embrachertal" className="w-[96%] h-[96%] object-contain" />
+      <Logo alt="Logo Jubla Embrachertal" className="w-[96%] h-[96%]" />
     </span>
   )
 }

@@ -77,7 +77,7 @@
 .welt-maedchen-kopf { transform-origin: 605px 574px; animation: nicken 3s ease-in-out -2s infinite; }
 
 .welt-blase     { transform-origin: 338px 412px; }
-.welt-blase-pop { transform-origin: 338px 412px; animation: blase 9s ease-in-out infinite; }
+.welt-blase-pop { transform-origin: 338px 412px; animation: blase .3s ease-out both; }
 /* auf dem Handy grösser, sonst ist der Text nicht lesbar */
 @media (max-width: 1023px) { .welt-blase { transform: scale(1.5); } }
 @media (max-width: 639px)  { .welt-blase { transform: scale(2.4); } }
@@ -89,12 +89,19 @@
 @keyframes plaudern { 0%, 100% { transform: rotate(-.45deg); } 50% { transform: rotate(.6deg); } }
 @keyframes nicken   { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2.5deg); } }
 @keyframes blase {
-  0%, 4%    { opacity: 0; transform: scale(.6); }
-  9%        { opacity: 1; transform: scale(1.06); }
-  12%, 88%  { opacity: 1; transform: scale(1); }
-  94%, 100% { opacity: 0; transform: scale(.9); }
+  0%   { opacity: 0; transform: scale(.6); }
+  70%  { opacity: 1; transform: scale(1.06); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* Logo blinzelt: Lid nur ganz kurz sichtbar, zwischendurch einmal doppelt */
+.logo-blinzeln { opacity: 0; animation: blinzeln 6s step-end infinite; }
+@keyframes blinzeln {
+  0%, 100% { opacity: 0; }
+  40%, 92%, 97% { opacity: 1; }
+  43%, 94.5%, 99.5% { opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [class^='welt-'] { animation: none; }
+  [class^='welt-'], .logo-blinzeln { animation: none; }
 }

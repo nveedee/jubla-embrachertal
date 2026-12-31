@@ -1,5 +1,6 @@
 // Die Jubla-Welt-Landschaft im Footer – mit ganz leichter Bewegung.
 // Die Ebenen erzeugt scripts/build-welt.py. Koordinaten = Pixel im 2400×915-Bild.
+import { useEffect, useState } from 'react'
 import boxes from '../data/welt.json'
 
 function Teil({ name }) {
@@ -27,10 +28,21 @@ function Wanderer({ name }) {
 }
 
 export default function JublaWelt() {
+  // Der linke Wanderer spricht nur, wenn man ihn antippt
+  const [redet, setRedet] = useState(0)
+
+  useEffect(() => {
+    if (!redet) return
+    const timer = setTimeout(() => setRedet(0), 4000)
+    return () => clearTimeout(timer)
+  }, [redet])
+
+  const sprich = () => setRedet((n) => n + 1)
+
   return (
     // liniertes Papier läuft hinter Menschen und Bäumen weiter
     <div className="page-ruled relative">
-    <svg viewBox="0 0 2400 915" className="block w-full h-auto" role="img" aria-label="Kinder beim Wandern, Paddeln und Sägen – der Wanderer sagt: Machemer de euse!">
+    <svg viewBox="0 0 2400 915" className="block w-full h-auto" role="group" aria-label="Kinder beim Wandern, Paddeln und Sägen">
       <image href="/welt/hinten.webp" width="2400" height="915" />
 
       {['baum', 'faehnli-1', 'faehnli-2', 'ruderer-1', 'ruderer-2', 'saege'].map((name) => (
@@ -45,17 +57,34 @@ export default function JublaWelt() {
 
       <image href="/welt/vorne.webp" width="2400" height="915" />
 
-      <g className="welt-blase">
-        <g className="welt-blase-pop">
-          <path
-            d="M352 270 H690 Q722 270 722 302 V346 Q722 378 690 378 H412 L338 412 L366 378 H352 Q320 378 320 346 V302 Q320 270 352 270Z"
-            fill="#fff" stroke="#273583" strokeWidth="5" strokeLinejoin="round"
-          />
-          <text x="521" y="339" textAnchor="middle" fontSize="46" fill="#273583" className="font-title">
-            Machemer de euse!
-          </text>
+      <text className="sr-only" aria-live="polite">{redet > 0 ? 'Machemer de euse!' : ''}</text>
+      {redet > 0 && (
+        <g className="welt-blase">
+          <g className="welt-blase-pop">
+            <path
+              d="M352 270 H690 Q722 270 722 302 V346 Q722 378 690 378 H412 L338 412 L366 378 H352 Q320 378 320 346 V302 Q320 270 352 270Z"
+              fill="#fff" stroke="#273583" strokeWidth="5" strokeLinejoin="round"
+            />
+            <text x="521" y="339" textAnchor="middle" fontSize="46" fill="#273583" className="font-title">
+              Machemer de euse!
+            </text>
+          </g>
         </g>
-      </g>
+      )}
+
+      {/* unsichtbare Klickfläche über dem linken Wanderer */}
+      <rect
+        x="150" y="385" width="245" height="430" rx="40" fill="transparent"
+        role="button" tabIndex="0" aria-label="Wanderer ansprechen"
+        className="cursor-pointer outline-none focus-visible:stroke-sky focus-visible:stroke-[6px]"
+        onClick={sprich}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault()
+            sprich()
+          }
+        }}
+      />
     </svg>
     {/* deckt die Haarlinie am Übergang zum dunkelblauen Footer ab */}
     <div className="absolute inset-x-0 -bottom-px h-[3px] bg-ink" />
