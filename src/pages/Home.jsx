@@ -21,7 +21,7 @@ export default function Home() {
       <Countdown />
       <section className="page-ruled py-20">
         <div className="container-page">
-          <Heading center note="einfach umblättern">Was steht im Tagebuch?</Heading>
+          <Heading center note="schau dich um">Was läuft bei uns?</Heading>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-10">
             {pages.map((p, i) => (
               <Link key={p.to} to={p.to} className="block transition-transform hover:-translate-y-2">
