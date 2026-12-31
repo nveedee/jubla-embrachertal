@@ -19,7 +19,7 @@ export default function Hero() {
             Abenteuer, Freundschaften und unvergessliche Erlebnisse für Kinder und Jugendliche.
           </p>
           <div className="flex flex-wrap gap-4 mt-8">
-            <Link to="/anmeldung" className="btn-pink">Jetzt anmelden</Link>
+            <Link to="/anmeldung" className="btn-ink">Jetzt anmelden</Link>
             <Link to="/wer-sind-wir" className="btn-paper">Mehr erfahren</Link>
           </div>
         </Reveal>

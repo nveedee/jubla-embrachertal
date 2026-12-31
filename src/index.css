@@ -50,7 +50,6 @@
     border-radius: 255px 18px 225px 18px / 18px 225px 18px 255px; /* handgezeichnet */
   }
   .btn-ink { @apply btn bg-ink text-paper; }
-  .btn-pink { @apply btn bg-pink text-white; }
   .btn-paper { @apply btn bg-paper text-ink; }
 
   .link-pen { @apply underline decoration-wavy decoration-marker/60 underline-offset-4 hover:text-marker; }

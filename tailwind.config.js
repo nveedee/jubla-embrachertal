@@ -10,7 +10,6 @@ export default {
         sky: '#66B1E3',      // Jubla-Hellblau
         mist: '#D6ECF9',
         marker: '#0275B8',   // Akzentschrift (blau)
-        pink: '#E6007E',     // nur für den Anmelde-Knopf
         blush: '#D6ECF9',
         pencil: '#3F4356',
         paper: '#FDFCF8',
