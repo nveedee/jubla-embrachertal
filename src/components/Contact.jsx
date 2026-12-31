@@ -16,7 +16,7 @@ export default function Contact() {
         <div className="grid sm:grid-cols-3 gap-8 mb-16">
           {contacts.map((p, i) => (
             <Reveal key={p.name} rotate={i % 2 ? 2 : -2} delay={i * 0.1}>
-              <div className="relative bg-white p-4 shadow-paper text-center">
+              <div className="relative bg-white p-4 shadow-zettel text-center">
                 <Tape color={['beige', 'pink', 'green'][i]} />
                 <img src={`/${p.image}`} alt={p.name} className="w-full aspect-square object-cover" />
                 <h3 className="text-3xl mt-3">{p.name}</h3>

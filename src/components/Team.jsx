@@ -32,7 +32,7 @@ function TeamCard({ member, index }) {
   return (
     <>
       <Reveal rotate={index % 2 ? 2 : -2} delay={(index % 4) * 0.06}>
-        <figure onClick={handleClick} className="relative h-full bg-white p-3 shadow-paper transition-shadow hover:shadow-lift text-center select-none">
+        <figure onClick={handleClick} className="relative h-full bg-white p-3 shadow-zettel transition-shadow hover:shadow-lift text-center select-none">
           {index % 3 === 0 && <Tape />}
           {imgError ? (
             <div className="w-full aspect-square bg-sky grid place-items-center font-title text-5xl text-ink">{initials}</div>

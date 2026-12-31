@@ -23,7 +23,7 @@ export default function Navbar() {
   useEffect(() => setMenuOpen(false), [pathname])
 
   return (
-    <nav className="fixed top-0 inset-x-0 z-50 bg-ink shadow-paper border-b-4 border-sky">
+    <nav className="fixed top-0 inset-x-0 z-50 bg-ink shadow-zettel border-b-4 border-sky">
       <div className="container-page h-16 flex items-center justify-between gap-4">
         <Link to="/" className="flex items-center">
           {/* rutscht erst herein, wenn das grosse Logo aus dem Bild gescrollt ist */}

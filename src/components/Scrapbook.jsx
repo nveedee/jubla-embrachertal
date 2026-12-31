@@ -31,7 +31,7 @@ export function Tape({ color = 'beige', className = '-top-3 left-1/2 -translate-
 export function Polaroid({ src, alt = '', caption, rotate = 0, tape, ratio = 'aspect-[4/3]', className = '', position = 'center', delay = 0 }) {
   return (
     <Reveal rotate={rotate} delay={delay} className={className}>
-      <figure className="relative bg-white p-3 pb-2 shadow-paper transition-shadow hover:shadow-lift">
+      <figure className="relative bg-white p-3 pb-2 shadow-zettel transition-shadow hover:shadow-lift">
         {tape && <Tape color={tape} />}
         <img src={src} alt={alt} className={`w-full ${ratio} object-cover`} style={{ objectPosition: position }} />
         <figcaption className="font-hand text-2xl text-ink text-center pt-1 min-h-[2.5rem] leading-tight">{caption}</figcaption>
@@ -43,7 +43,7 @@ export function Polaroid({ src, alt = '', caption, rotate = 0, tape, ratio = 'as
 export function Paper({ children, rotate = 0, tape, delay = 0, className = '', tone = 'bg-white' }) {
   return (
     <Reveal rotate={rotate} delay={delay} className="h-full">
-      <div className={`relative h-full shadow-paper p-6 sm:p-8 ${tone} ${className}`}>
+      <div className={`relative h-full shadow-zettel p-6 sm:p-8 ${tone} ${className}`}>
         {tape && <Tape color={tape} />}
         {children}
       </div>
@@ -99,12 +99,15 @@ export function Logo({ alt = '', className = '' }) {
 
   return (
     <span className={`relative inline-block ${className}`}>
-      <img src="/logo.png" alt={alt} className="w-full h-full object-contain" />
-      <svg viewBox="0 0 1024 1024" aria-hidden="true" className={`logo-blinzeln absolute inset-0 w-full h-full ${zu ? '' : 'invisible'}`}>
-        {/* Augenlid: deckt das offene Auge ab und zeichnet es geschlossen */}
-        <path d="M317 367L322 344L338 314L362 291L388 280L402 290Q441 306 443 348Q440 392 390 401Q346 401 317 367Z" fill="#fff" />
-        <path d="M320 364Q374 398 434 345" fill="none" stroke="#000" strokeWidth="12" strokeLinecap="round" />
-      </svg>
+      {/* Die Zeichnung sitzt in logo.png zu weit oben – hier auf die Kreismitte geschoben */}
+      <span className="block relative w-full h-full" style={{ transform: 'translate(-0.5%, 9%)' }}>
+        <img src="/logo.png" alt={alt} className="w-full h-full object-contain" />
+        <svg viewBox="0 0 1024 1024" aria-hidden="true" className={`logo-blinzeln absolute inset-0 w-full h-full ${zu ? '' : 'invisible'}`}>
+          {/* Augenlid: deckt das offene Auge ab und zeichnet es geschlossen */}
+          <path d="M317 367L322 344L338 314L362 291L388 280L402 290Q441 306 443 348Q440 392 390 401Q346 401 317 367Z" fill="#fff" />
+          <path d="M320 364Q374 398 434 345" fill="none" stroke="#000" strokeWidth="12" strokeLinecap="round" />
+        </svg>
+      </span>
     </span>
   )
 }

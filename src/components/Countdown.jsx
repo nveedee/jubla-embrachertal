@@ -39,7 +39,7 @@ export default function Countdown() {
             <div className="flex flex-wrap justify-center gap-4 sm:gap-8">
               {Object.entries(timeLeft).map(([label, value], i) => (
                 <Reveal key={label} rotate={i % 2 ? 3 : -3} delay={i * 0.08}>
-                  <div className="w-32 sm:w-40 bg-paper shadow-paper">
+                  <div className="w-32 sm:w-40 bg-paper shadow-zettel">
                     <div className="bg-ink h-8 flex justify-around items-center">
                       <span className="w-3 h-3 rounded-full bg-paper" />
                       <span className="w-3 h-3 rounded-full bg-paper" />

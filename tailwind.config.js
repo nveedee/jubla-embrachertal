@@ -20,8 +20,9 @@ export default {
         body: ['Nunito', 'sans-serif'],
       },
       boxShadow: {
-        paper: '0 1px 2px rgba(60,45,20,.18), 0 10px 24px -10px rgba(60,45,20,.35)',
-        lift: '0 2px 4px rgba(60,45,20,.16), 0 22px 34px -14px rgba(60,45,20,.45)',
+        // nicht "paper" nennen: so heisst auch eine Farbe, der Schatten würde weiss
+        zettel: '0 1px 2px rgba(10,15,50,.16), 0 8px 18px -12px rgba(10,15,50,.35)',
+        lift: '0 2px 4px rgba(10,15,50,.14), 0 16px 26px -16px rgba(10,15,50,.45)',
       },
     },
   },
