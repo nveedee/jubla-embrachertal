@@ -1,4 +1,5 @@
 // Bausteine für das Lagertagebuch: Klebstreifen, Polaroid, Zettel, Stempel.
+import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 
 export function Reveal({ children, delay = 0, rotate = 0, className = '' }) {
@@ -68,12 +69,37 @@ export function Stamp({ children, className = '' }) {
   )
 }
 
+// Wie beim echten Blinzeln: kurz, in unregelmässigen Abständen, selten doppelt
+function useBlinzeln() {
+  const [zu, setZu] = useState(false)
+
+  useEffect(() => {
+    let timer
+    const warte = (ms, weiter) => { timer = setTimeout(weiter, ms) }
+    const pause = () => warte(7000 + Math.random() * 9000, () => blinzle(Math.random() < 0.12))
+    const blinzle = (nochmal) => {
+      setZu(true)
+      warte(130, () => {
+        setZu(false)
+        if (nochmal) warte(180, () => blinzle(false))
+        else pause()
+      })
+    }
+    pause()
+    return () => clearTimeout(timer)
+  }, [])
+
+  return zu
+}
+
 /** Unser Logo – der Strubbelkopf blinzelt ab und zu. Koordinaten = Pixel in logo.png. */
 export function Logo({ alt = '', className = '' }) {
+  const zu = useBlinzeln()
+
   return (
     <span className={`relative inline-block ${className}`}>
       <img src="/logo.png" alt={alt} className="w-full h-full object-contain" />
-      <svg viewBox="0 0 1024 1024" aria-hidden="true" className="logo-blinzeln absolute inset-0 w-full h-full">
+      <svg viewBox="0 0 1024 1024" aria-hidden="true" className={`logo-blinzeln absolute inset-0 w-full h-full ${zu ? '' : 'invisible'}`}>
         {/* Augenlid: deckt das offene Auge ab und zeichnet es geschlossen */}
         <path d="M317 367L322 344L338 314L362 291L388 280L402 290Q441 306 443 348Q440 392 390 401Q346 401 317 367Z" fill="#fff" />
         <path d="M320 364Q374 398 434 345" fill="none" stroke="#000" strokeWidth="12" strokeLinecap="round" />

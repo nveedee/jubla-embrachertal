@@ -94,14 +94,7 @@
   100% { opacity: 1; transform: scale(1); }
 }
 
-/* Logo blinzelt: Lid nur ganz kurz sichtbar, zwischendurch einmal doppelt */
-.logo-blinzeln { opacity: 0; animation: blinzeln 6s step-end infinite; }
-@keyframes blinzeln {
-  0%, 100% { opacity: 0; }
-  40%, 92%, 97% { opacity: 1; }
-  43%, 94.5%, 99.5% { opacity: 0; }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  [class^='welt-'], .logo-blinzeln { animation: none; }
+  [class^='welt-'] { animation: none; }
+  .logo-blinzeln { display: none; }
 }
