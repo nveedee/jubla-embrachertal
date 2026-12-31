@@ -2,7 +2,8 @@
 const URL_API = '/api/fotos.php'
 
 async function rufen(aktion, daten) {
-  const antwort = await fetch(`${URL_API}?aktion=${aktion}`, daten && {
+  // Zeitstempel: sonst liefert der Server eine alte, zwischengespeicherte Antwort
+  const antwort = await fetch(`${URL_API}?aktion=${aktion}&t=${Date.now()}`, daten && {
     method: 'POST',
     headers: { 'X-Jubla': '1' },
     body: daten,
@@ -32,7 +33,7 @@ async function verkleinern(datei) {
   const bild = await createImageBitmap(datei, { imageOrientation: 'from-image' }).catch(() => {
     throw new Error('Dieses Bildformat geht nicht. Bitte als JPG speichern.')
   })
-  const f = Math.min(1, 1600 / Math.max(bild.width, bild.height))
+  const f = Math.min(1, 1400 / Math.max(bild.width, bild.height))
   const flaeche = document.createElement('canvas')
   flaeche.width = Math.round(bild.width * f)
   flaeche.height = Math.round(bild.height * f)
@@ -40,6 +41,6 @@ async function verkleinern(datei) {
   stift.fillStyle = '#fff'
   stift.fillRect(0, 0, flaeche.width, flaeche.height)
   stift.drawImage(bild, 0, 0, flaeche.width, flaeche.height)
-  const klein = await new Promise((fertig) => flaeche.toBlob(fertig, 'image/jpeg', 0.85))
+  const klein = await new Promise((fertig) => flaeche.toBlob(fertig, 'image/jpeg', 0.8))
   return new File([klein], 'foto.jpg', { type: 'image/jpeg' })
 }

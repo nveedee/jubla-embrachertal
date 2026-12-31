@@ -5,7 +5,7 @@ import { fotoUrl, ladeFotos } from '../api/fotos'
 
 // Fotos hier einfach nummerieren — foto1.png, foto2.png, usw.
 const FOTO_COUNT = 12
-const feste = Array.from({ length: FOTO_COUNT }, (_, i) => `/fotos/foto${i + 1}.png`)
+const feste = Array.from({ length: FOTO_COUNT }, (_, i) => `/fotos/foto${i + 1}.jpg`)
 const rotations = [-3, 2, -1, 3, -2, 1]
 const tapes = ['beige', 'pink', 'green', 'blue']
 

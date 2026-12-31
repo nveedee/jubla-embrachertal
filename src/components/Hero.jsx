@@ -27,11 +27,11 @@ export default function Hero() {
         <div className="relative max-w-lg w-full mx-auto">
           <Polaroid src="/hero.jpg" alt="Lagerfeuer am Abend" caption="ab ans Feuer!" rotate={2} tape="pink" />
           <Polaroid
-            src="/fotos/foto5.png" alt="Gruppe im Sommerlager" caption="wir im Lager"
+            src="/fotos/foto5.jpg" alt="Gruppe im Sommerlager" caption="wir im Lager"
             rotate={-6} tape="green" delay={0.2} className="w-1/2 mt-1 -ml-2 relative"
           />
           <Polaroid
-            src="/fotos/foto9.png" alt="Lagerhaus im Sommerlager" caption="unser Zuhause auf Zeit"
+            src="/fotos/foto9.jpg" alt="Lagerhaus im Sommerlager" caption="unser Zuhause auf Zeit"
             rotate={5} tape="blue" delay={0.35} className="w-1/2 absolute right-0 -bottom-6"
           />
         </div>

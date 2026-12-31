@@ -52,9 +52,9 @@ export default function Sommerlager() {
         </Paper>
 
         <div className="grid sm:grid-cols-3 gap-8">
-          <Polaroid src="/fotos/foto9.png" alt="Lagerhaus im Sommerlager" rotate={-3} tape="green" />
-          <Polaroid src="/fotos/foto1.png" alt="Lagerfeuer im Sommerlager" rotate={2} tape="pink" delay={0.1} />
-          <Polaroid src="/fotos/foto5.png" alt="Gruppe im Sommerlager" rotate={-1} tape="blue" delay={0.2} />
+          <Polaroid src="/fotos/foto9.jpg" alt="Lagerhaus im Sommerlager" rotate={-3} tape="green" />
+          <Polaroid src="/fotos/foto1.jpg" alt="Lagerfeuer im Sommerlager" rotate={2} tape="pink" delay={0.1} />
+          <Polaroid src="/fotos/foto5.jpg" alt="Gruppe im Sommerlager" rotate={-1} tape="blue" delay={0.2} />
         </div>
 
         <Paper tape="pink" rotate={1}>

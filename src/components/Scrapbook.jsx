@@ -32,7 +32,7 @@ export function Polaroid({ src, alt = '', caption, rotate = 0, tape, ratio = 'as
     <Reveal rotate={rotate} delay={delay} className={className}>
       <figure className="relative bg-white p-3 pb-2 shadow-zettel transition-shadow hover:shadow-lift">
         {tape && <Tape color={tape} />}
-        <img src={src} alt={alt} className={`w-full ${ratio} object-cover`} style={{ objectPosition: position }} />
+        <img src={src} alt={alt} loading="lazy" decoding="async" className={`w-full ${ratio} object-cover`} style={{ objectPosition: position }} />
         <figcaption className="font-hand text-2xl text-ink text-center pt-1 min-h-[2.5rem] leading-tight">{caption}</figcaption>
       </figure>
     </Reveal>

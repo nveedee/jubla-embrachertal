@@ -18,7 +18,7 @@ const contacts = [
 export default function Gruppenstunde() {
   return (
     <main>
-      <PageHeader title="Gruppenstunde" subtitle="Alle zwei Wochen zusammen spielen, lachen und Freunde finden." image="/fotos/foto7.png" />
+      <PageHeader title="Gruppenstunde" subtitle="Alle zwei Wochen zusammen spielen, lachen und Freunde finden." image="/fotos/foto7.jpg" />
 
       <section className="page-ruled py-20">
         <div className="container-page space-y-16">
