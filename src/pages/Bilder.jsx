@@ -7,7 +7,7 @@ export default function Bilder() {
       <PageHeader
         title="Bilder"
         subtitle="Einblicke in unsere unvergesslichen Momente."
-        emoji="📸"
+        accent="#E6007E"
       />
       <Gallery />
     </main>

@@ -42,14 +42,24 @@ export default function Navbar() {
         transition={{ duration: 0.6, ease: 'easeOut' }}
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
           scrolled
-            ? 'bg-[#283583] shadow-jubla py-3'
+            ? 'bg-[#2D3491] shadow-jubla py-3'
             : 'bg-transparent py-5'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between">
             {/* Logo */}
-            <Link to="/" className="flex items-center">
+            <Link to="/" className="flex items-center gap-2.5">
+              <motion.div
+                whileHover={{ scale: 1.06, rotate: -4 }}
+                className="w-9 h-9 rounded-full bg-white flex items-center justify-center shadow-sm shrink-0 overflow-hidden"
+              >
+                <img
+                  src="/logo.png"
+                  alt=""
+                  className="w-full h-full object-cover scale-[1.35]"
+                />
+              </motion.div>
               <motion.div whileHover={{ scale: 1.02 }} className="flex flex-col leading-none">
                 <span className="font-heading font-black text-white text-base">Jubla</span>
                 <span className="font-body text-white/70 text-xs">Embrachertal</span>

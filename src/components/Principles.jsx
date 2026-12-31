@@ -16,28 +16,36 @@ const iconMap = {
 export default function Principles() {
   const { ref, inView } = useInView({ threshold: 0.1 })
 
+  const tilts = ['-rotate-2', 'rotate-2', '-rotate-1', 'rotate-2', '-rotate-2']
+
   return (
-    <section className="py-24 bg-white relative overflow-hidden">
-      {/* Background */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-secondary/30 to-transparent" />
+    <section className="py-24 bg-jubla-cream relative overflow-hidden">
+      {/* Deko-Sternchen */}
+      <div className="absolute inset-0 pointer-events-none select-none text-earth/15">
+        <span className="absolute top-12 left-[8%] text-5xl rotate-12">✦</span>
+        <span className="absolute bottom-20 right-[10%] text-6xl -rotate-6">✦</span>
+        <span className="absolute top-1/3 right-[16%] text-3xl">●</span>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" ref={ref}>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10" ref={ref}>
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <span className="tag mb-4">Was uns ausmacht</span>
-          <h2 className="section-title mb-4">Die fünf Grundsätze</h2>
-          <p className="section-subtitle max-w-2xl mx-auto">
+          <span className="inline-block bg-secondary text-white font-heading font-bold text-sm px-4 py-1.5 rounded-full -rotate-2 shadow-sticker mb-5">
+            ✦ Was uns ausmacht
+          </span>
+          <h2 className="font-heading font-extrabold text-4xl md:text-6xl text-primary leading-none mb-4">
+            Die fünf Grundsätze
+          </h2>
+          <p className="font-body font-semibold text-jubla-dark/70 text-lg max-w-2xl mx-auto">
             Diese Werte prägen unser Miteinander und geben unserer Arbeit Sinn und Richtung.
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+        <div className="flex flex-wrap justify-center gap-6">
           {principles.map((p, i) => {
             const Icon = iconMap[p.icon] || HiHeart
             return (
@@ -46,44 +54,31 @@ export default function Principles() {
                 initial={{ opacity: 0, y: 50 }}
                 animate={inView ? { opacity: 1, y: 0 } : {}}
                 transition={{ delay: i * 0.1, duration: 0.6, ease: 'easeOut' }}
-                whileHover={{ y: -8, scale: 1.02 }}
-                className="group relative bg-white rounded-2xl p-6 shadow-jubla hover:shadow-jubla-lg transition-all duration-400 cursor-default border border-gray-100 hover:border-transparent overflow-hidden"
+                whileHover={{ y: -8, scale: 1.03, rotate: 0 }}
+                className={`relative bg-white rounded-3xl p-6 w-full sm:w-[220px] border-[3px] cursor-default overflow-hidden ${tilts[i % tilts.length]}`}
+                style={{ borderColor: p.color, boxShadow: `6px 6px 0px ${p.color}` }}
               >
-                {/* Hover gradient background */}
-                <motion.div
-                  className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                  style={{
-                    background: `linear-gradient(135deg, ${p.color}08 0%, ${p.color}15 100%)`
-                  }}
-                />
-
                 {/* Number badge */}
-                <div className="absolute top-4 right-4 w-7 h-7 rounded-full flex items-center justify-center"
-                  style={{ background: `${p.color}15` }}>
-                  <span className="font-heading font-bold text-xs" style={{ color: p.color }}>{p.id}</span>
+                <div className="absolute top-4 right-4 w-8 h-8 rounded-full flex items-center justify-center border-2"
+                  style={{ background: p.bgColor, borderColor: p.color }}>
+                  <span className="font-heading font-extrabold text-sm" style={{ color: p.color }}>{p.id}</span>
                 </div>
 
                 {/* Icon */}
                 <div
-                  className="w-14 h-14 rounded-2xl flex items-center justify-center mb-4 transition-transform duration-300 group-hover:scale-110"
-                  style={{ background: p.bgColor }}
+                  className="w-16 h-16 rounded-2xl flex items-center justify-center mb-4 -rotate-3 border-[3px]"
+                  style={{ background: p.bgColor, borderColor: p.color }}
                 >
-                  <Icon size={26} style={{ color: p.color }} />
+                  <Icon size={28} style={{ color: p.color }} />
                 </div>
 
                 {/* Content */}
-                <h3 className="font-heading font-bold text-lg text-jubla-dark mb-2 relative z-10">
+                <h3 className="font-heading font-extrabold text-xl mb-2" style={{ color: p.color }}>
                   {p.title}
                 </h3>
-                <p className="font-body text-sm text-jubla-gray leading-relaxed relative z-10">
+                <p className="font-body font-medium text-sm text-jubla-dark/70 leading-relaxed">
                   {p.description}
                 </p>
-
-                {/* Bottom accent line */}
-                <div
-                  className="absolute bottom-0 left-0 h-1 w-0 group-hover:w-full transition-all duration-500 rounded-b-2xl"
-                  style={{ background: p.color }}
-                />
               </motion.div>
             )
           })}

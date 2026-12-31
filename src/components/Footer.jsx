@@ -23,7 +23,7 @@ export default function Footer() {
       {/* Top wave */}
       <div className="absolute top-0 left-0 right-0">
         <svg viewBox="0 0 1440 40" xmlns="http://www.w3.org/2000/svg" className="w-full">
-          <path d="M0,20 Q360,40 720,20 Q1080,0 1440,20 L1440,0 L0,0 Z" fill="#F8FAFC" />
+          <path d="M0,20 Q360,40 720,20 Q1080,0 1440,20 L1440,0 L0,0 Z" fill="#F5F0E8" />
         </svg>
       </div>
 

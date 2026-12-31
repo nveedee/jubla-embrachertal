@@ -86,12 +86,12 @@ export default function Hero() {
           className="flex flex-col sm:flex-row gap-4 justify-center items-center"
         >
           <motion.button
-            whileHover={{ scale: 1.05 }}
+            whileHover={{ scale: 1.05, rotate: -2 }}
             whileTap={{ scale: 0.97 }}
             onClick={() => navigate('/anmeldung')}
-            className="bg-[#283583] hover:bg-[#1e2666] text-white font-heading font-semibold px-8 py-4 rounded-full shadow-lg transition-colors duration-300"
+            className="bg-earth hover:bg-earth-dark text-white font-heading font-bold text-lg px-8 py-4 rounded-full shadow-sticker transition-all duration-200"
           >
-            Jetzt anmelden
+            Jetzt anmelden ✦
           </motion.button>
           <motion.button
             whileHover={{ scale: 1.05 }}

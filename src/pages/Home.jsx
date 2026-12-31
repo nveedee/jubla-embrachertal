@@ -12,37 +12,52 @@ const quickNavCards = [
   {
     to: '/wer-sind-wir',
     icon: HiUserGroup,
+    emoji: '🏕️',
     title: 'Wer sind wir?',
     desc: 'Lerne uns und unsere Werte kennen',
-    color: '#283583',
+    color: '#2D3491',
+    shadow: 'shadow-sticker-blue',
+    tilt: '-rotate-2',
   },
   {
     to: '/lager',
     icon: HiSun,
+    emoji: '⛺',
     title: 'Sommerlager',
     desc: 'Zwei Wochen Abenteuer in den Bergen',
-    color: '#2598D5',
+    color: '#C8873A',
+    shadow: 'shadow-sticker-earth',
+    tilt: 'rotate-2',
   },
   {
     to: '/bilder',
     icon: HiPhotograph,
+    emoji: '📸',
     title: 'Bilder',
     desc: 'Einblicke in unsere unvergesslichen Momente',
     color: '#E6007E',
+    shadow: 'shadow-sticker-pink',
+    tilt: 'rotate-1',
   },
   {
     to: '/team',
     icon: HiUsers,
+    emoji: '🧭',
     title: 'Team',
     desc: 'Die Menschen hinter der Jubla',
-    color: '#283583',
+    color: '#4A7C59',
+    shadow: 'shadow-sticker-green',
+    tilt: '-rotate-1',
   },
   {
     to: '/kontakt',
     icon: HiMail,
+    emoji: '✉️',
     title: 'Kontakt',
     desc: 'Fragen, Anmeldung, Infos',
-    color: '#E6007E',
+    color: '#2D3491',
+    shadow: 'shadow-sticker-blue',
+    tilt: 'rotate-2',
   },
 ]
 
@@ -53,13 +68,18 @@ export default function Home() {
       <Stats />
       <Countdown />
 
-      <section className="py-24 bg-white relative overflow-hidden">
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-secondary/5 rounded-full blur-3xl" />
-          <div className="absolute bottom-0 left-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
+      {/* Schnellnavigation – farbige Waldgrün-Fläche mit schrägem Übergang */}
+      <section className="relative bg-secondary clip-slant-both py-28 -mt-6 overflow-hidden">
+        {/* Deko: Sternchen & Punkte, wie hingekritzelt */}
+        <div className="absolute inset-0 pointer-events-none select-none text-white/10">
+          <span className="absolute top-12 left-[8%] text-6xl rotate-12">✦</span>
+          <span className="absolute top-1/3 right-[10%] text-4xl -rotate-6">✦</span>
+          <span className="absolute bottom-16 left-[20%] text-5xl rotate-6">●</span>
+          <span className="absolute bottom-24 right-[22%] text-3xl">✦</span>
+          <span className="absolute top-1/2 left-[45%] text-2xl rotate-12">●</span>
         </div>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -67,14 +87,19 @@ export default function Home() {
             transition={{ duration: 0.6 }}
             className="text-center mb-16"
           >
-            <span className="tag mb-4">Entdecke uns</span>
-            <h2 className="section-title mb-4">Schnellnavigation</h2>
-            <p className="section-subtitle max-w-2xl mx-auto">
-              Alles über die Jubla Embrachertal – finde schnell, was dich interessiert.
+            <span className="inline-block bg-earth text-white font-heading font-bold text-sm px-4 py-1.5 rounded-full -rotate-2 shadow-sticker mb-5">
+              ✦ Entdecke uns
+            </span>
+            <h2 className="font-heading font-extrabold text-5xl md:text-7xl text-white leading-none mb-4">
+              Los geht's!
+            </h2>
+            <p className="font-body font-semibold text-white/80 text-lg md:text-xl max-w-xl mx-auto">
+              Finde schnell, was dich interessiert.
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {/* bewusst leicht unregelmässig – nicht perfekt aligned */}
+          <div className="flex flex-wrap justify-center gap-7">
             {quickNavCards.map((card, i) => {
               const Icon = card.icon
               return (
@@ -84,50 +109,37 @@ export default function Home() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.08, duration: 0.5 }}
+                  whileHover={{ scale: 1.04, rotate: 0 }}
+                  className={`w-full sm:w-[300px] ${card.tilt}`}
                 >
                   <Link to={card.to} className="block group">
-                    <motion.div
-                      whileHover={{ scale: 1.02 }}
-                      transition={{ type: 'spring', stiffness: 300, damping: 20 }}
-                      className="relative bg-white rounded-2xl p-6 border border-gray-100 overflow-hidden shadow-sm hover:shadow-jubla transition-shadow duration-300"
-                      style={{ backgroundColor: card.color + '08' }}
+                    <div
+                      className={`relative bg-jubla-cream rounded-3xl p-7 border-[3px] ${card.shadow} overflow-hidden h-full`}
+                      style={{ borderColor: card.color }}
                     >
-                      {/* Left accent bar */}
+                      {/* grosser Emoji-Sticker */}
                       <div
-                        className="absolute left-0 top-0 bottom-0 w-1 rounded-l-2xl scale-y-0 group-hover:scale-y-100 transition-transform duration-300 origin-bottom"
-                        style={{ backgroundColor: '#E6007E' }}
-                      />
-
-                      {/* Icon badge */}
-                      <div
-                        className="w-12 h-12 rounded-xl flex items-center justify-center mb-4"
-                        style={{ backgroundColor: card.color + '18' }}
+                        className="w-16 h-16 rounded-2xl flex items-center justify-center mb-4 text-3xl -rotate-3 border-[3px]"
+                        style={{ backgroundColor: card.color + '1A', borderColor: card.color }}
                       >
-                        <Icon size={26} style={{ color: card.color }} />
+                        {card.emoji}
                       </div>
 
-                      {/* Text */}
                       <h3
-                        className="font-heading font-bold text-lg mb-1.5 transition-colors duration-200"
+                        className="font-heading font-extrabold text-2xl mb-1.5 leading-tight"
                         style={{ color: card.color }}
                       >
                         {card.title}
                       </h3>
-                      <p className="font-body text-jubla-gray text-sm leading-relaxed">
+                      <p className="font-body font-medium text-jubla-dark/70 text-base leading-relaxed">
                         {card.desc}
                       </p>
 
-                      {/* Arrow */}
-                      <div className="flex justify-end mt-4">
-                        <motion.div
-                          className="w-7 h-7 rounded-full flex items-center justify-center transition-colors duration-200"
-                          style={{ backgroundColor: card.color + '18' }}
-                          whileHover={{ x: 3 }}
-                        >
-                          <HiChevronRight size={16} style={{ color: card.color }} />
-                        </motion.div>
+                      <div className="flex items-center gap-1.5 mt-5 font-heading font-bold" style={{ color: card.color }}>
+                        <span>Mehr</span>
+                        <HiChevronRight size={20} className="group-hover:translate-x-1 transition-transform" />
                       </div>
-                    </motion.div>
+                    </div>
                   </Link>
                 </motion.div>
               )

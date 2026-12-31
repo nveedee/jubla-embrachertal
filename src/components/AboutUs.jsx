@@ -1,14 +1,13 @@
 import { useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { useInView } from '../hooks/useInView'
-import { HiCheckCircle, HiChevronRight } from 'react-icons/hi'
+import { HiChevronRight } from 'react-icons/hi'
 
 const highlights = [
-  { text: 'Freunde fürs Leben finden', color: '#283583' },
-  { text: 'Hochwertige Freizeitgestaltung', color: '#2598D5' },
-  { text: 'Abenteuer erleben', color: '#283583' },
-  { text: 'Gemeinschaft spüren', color: '#2598D5' },
-  { text: 'Persönlich wachsen', color: '#283583' },
+  { text: 'Freunde fürs Leben', color: '#2D3491' },
+  { text: 'Abenteuer', color: '#4A7C59' },
+  { text: 'Gemeinschaft', color: '#E6007E' },
+  { text: 'Persönlich wachsen', color: '#C8873A' },
 ]
 
 export default function AboutUs() {
@@ -29,10 +28,12 @@ export default function AboutUs() {
             animate={inView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.7 }}
           >
-            <span className="tag mb-4">Über uns</span>
-            <h2 className="section-title mb-6">
+            <span className="inline-block bg-earth text-white font-heading font-bold text-sm px-4 py-1.5 rounded-full -rotate-2 shadow-sticker mb-4">
+              ✦ Über uns
+            </span>
+            <h2 className="font-heading font-extrabold text-4xl md:text-6xl text-primary leading-none mb-6">
               Mehr als ein{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-jubla">Verein</span>
+              <span className="text-accent">Verein</span>
             </h2>
             <p className="font-body text-jubla-gray text-lg leading-relaxed mb-6">
               Die Jubla Embrachertal ist ein Ort, wo{' '}
@@ -47,26 +48,26 @@ export default function AboutUs() {
               Erlebnisse wachsen Kinder zu selbstständigen, empathischen Menschen heran.
             </p>
 
-            <div className="space-y-3 mb-8">
+            <div className="flex flex-wrap gap-2.5 mb-8">
               {highlights.map((h, i) => (
-                <motion.div
+                <motion.span
                   key={h.text}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={inView ? { opacity: 1, x: 0 } : {}}
-                  transition={{ delay: 0.1 * i + 0.3, duration: 0.5 }}
-                  className="flex items-center gap-3"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={inView ? { opacity: 1, y: 0 } : {}}
+                  transition={{ delay: 0.08 * i + 0.3, duration: 0.4 }}
+                  className="font-body font-medium text-sm px-4 py-2 rounded-full"
+                  style={{ backgroundColor: h.color + '14', color: h.color }}
                 >
-                  <HiCheckCircle size={20} style={{ color: h.color }} />
-                  <span className="font-body font-medium text-jubla-dark">{h.text}</span>
-                </motion.div>
+                  {h.text}
+                </motion.span>
               ))}
             </div>
 
             <motion.button
-              whileHover={{ scale: 1.05 }}
+              whileHover={{ scale: 1.05, rotate: -2 }}
               whileTap={{ scale: 0.98 }}
               onClick={() => navigate('/gruppenstunde')}
-              className="inline-flex items-center gap-2 bg-[#283583] hover:bg-[#1e2666] text-white font-heading font-semibold px-6 py-3 rounded-full transition-colors duration-300"
+              className="btn-primary"
               initial={{ opacity: 0 }}
               animate={inView ? { opacity: 1 } : {}}
               transition={{ delay: 0.8 }}
@@ -81,36 +82,26 @@ export default function AboutUs() {
             initial={{ opacity: 0, x: 40 }}
             animate={inView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.7, delay: 0.2 }}
-            className="relative"
+            className="relative rotate-2"
           >
-            <div className="rounded-3xl overflow-hidden shadow-jubla-lg">
+            <div className="rounded-3xl overflow-hidden border-[4px] border-primary shadow-sticker-lg relative">
               <img
                 src="/Gruppenfoto.jpeg"
                 alt="Jubla Embrachertal Team"
                 className="w-full h-full object-cover"
               />
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent pt-10 pb-4 px-5 flex items-center gap-5">
+                <div>
+                  <div className="font-heading font-bold text-xl text-white leading-none">30+</div>
+                  <div className="font-body text-xs text-white/70 mt-0.5">Mitglieder</div>
+                </div>
+                <div className="w-px h-8 bg-white/25" />
+                <div>
+                  <div className="font-heading font-bold text-xl text-white leading-none">20+</div>
+                  <div className="font-body text-xs text-white/70 mt-0.5">Jahre Jubla</div>
+                </div>
+              </div>
             </div>
-
-            {/* Floating badge */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0 }}
-              animate={inView ? { opacity: 1, scale: 1 } : {}}
-              transition={{ delay: 0.6, type: 'spring' }}
-              className="absolute -bottom-4 -right-4 bg-gradient-jubla text-white rounded-2xl px-5 py-3 shadow-jubla"
-            >
-              <div className="font-heading font-bold text-lg leading-none">20+</div>
-              <div className="font-body text-xs text-white/80">Jahre Jubla</div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, scale: 0 }}
-              animate={inView ? { opacity: 1, scale: 1 } : {}}
-              transition={{ delay: 0.8, type: 'spring' }}
-              className="absolute -top-4 -left-4 bg-white rounded-2xl px-5 py-3 shadow-jubla"
-            >
-              <div className="font-heading font-bold text-lg text-primary leading-none">30+</div>
-              <div className="font-body text-xs text-jubla-gray">Mitglieder</div>
-            </motion.div>
           </motion.div>
 
         </div>

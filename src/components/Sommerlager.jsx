@@ -1,6 +1,7 @@
+import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { useInView } from '../hooks/useInView'
-import { HiDownload, HiMail, HiShieldCheck, HiUsers, HiStar, HiCamera, HiCalendar, HiLocationMarker, HiCurrencyDollar, HiUserGroup, HiPhone } from 'react-icons/hi'
+import { HiDownload, HiMail, HiShieldCheck, HiUsers, HiStar, HiCalendar, HiLocationMarker, HiCurrencyDollar, HiUserGroup, HiPhone, HiArrowRight } from 'react-icons/hi'
 
 const keyInfo = [
   {
@@ -34,29 +35,22 @@ const features = [
     icon: HiStar,
     title: 'Unvergessliche Erlebnisse',
     desc: 'Coole Spiele, spannende Ausflüge und Lagerfeuer-Momente, die ein Leben lang bleiben.',
-    bg: '#EEF0F9',
-    color: '#283583',
+    bg: '#F7EEDF',
+    color: '#C8873A',
   },
   {
     icon: HiUsers,
     title: 'Echte Gemeinschaft',
     desc: 'Neue Freundschaften entstehen, alte vertiefen sich. Das Lager schweisst zusammen.',
-    bg: '#E8F5FB',
-    color: '#2598D5',
+    bg: '#E8F0EA',
+    color: '#4A7C59',
   },
   {
     icon: HiShieldCheck,
     title: 'Beste Betreuung',
     desc: 'Ausgebildete Leitende sorgen für Sicherheit und eine geborgene Atmosphäre.',
-    bg: '#E8F5FB',
-    color: '#2598D5',
-  },
-  {
-    icon: HiCamera,
-    title: 'Lagerimpressionen',
-    desc: 'Jeder Tag wird festgehalten – Fotos und Erinnerungen die ein Leben lang begleiten.',
-    bg: '#EEF0F9',
-    color: '#283583',
+    bg: '#FCE6F2',
+    color: '#E6007E',
   },
 ]
 
@@ -66,7 +60,6 @@ export default function Sommerlager() {
   return (
     <section id="sommerlager" className="py-24 bg-primary relative overflow-hidden">
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-0 left-0 right-0 h-px bg-white/10" />
         <div className="absolute -top-40 -right-40 w-96 h-96 bg-secondary/20 rounded-full blur-3xl" />
         <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-secondary/10 rounded-full blur-3xl" />
         <div
@@ -87,11 +80,12 @@ export default function Sommerlager() {
           transition={{ duration: 0.7 }}
           className="text-center mb-14"
         >
-          <span className="inline-flex items-center gap-2 bg-white/10 border border-white/20 text-white rounded-full px-5 py-2 text-sm font-body font-medium mb-6">
+          <span className="inline-flex items-center gap-2 bg-earth text-white rounded-full px-5 py-2 text-sm font-heading font-bold -rotate-2 shadow-sticker mb-6">
+            <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
             Anmeldung offen
           </span>
-          <h2 className="font-heading font-black text-4xl md:text-6xl text-white mb-6">
-            Sommerlager 2027
+          <h2 className="font-heading font-extrabold text-5xl md:text-7xl text-white leading-none mb-6">
+            Sommerlager 2027 ⛺
           </h2>
           <p className="font-body text-white/80 text-lg max-w-2xl mx-auto leading-relaxed mb-4">
             Unser Sommerlager 2026 war ein riesiges Abenteuer – wir haben zusammen gelacht,
@@ -101,6 +95,24 @@ export default function Sommerlager() {
             Jetzt geht es in die nächste Runde! Das Sommerlager 2027 steht vor der Tür –
             sichere dir jetzt deinen Platz und sei dabei!
           </p>
+        </motion.div>
+
+        {/* Editorial photo strip — real Sola moments, not stock */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.7, delay: 0.1 }}
+          className="grid grid-cols-6 grid-rows-2 gap-3 mb-14 h-[280px] md:h-[360px]"
+        >
+          <div className="col-span-4 row-span-2 rounded-3xl overflow-hidden shadow-jubla-lg">
+            <img src="/fotos/foto9.png" alt="Lagerhaus im Sommerlager" className="w-full h-full object-cover" />
+          </div>
+          <div className="col-span-2 row-span-1 rounded-2xl overflow-hidden shadow-jubla">
+            <img src="/fotos/foto1.png" alt="Lagerfeuer im Sommerlager" className="w-full h-full object-cover" />
+          </div>
+          <div className="col-span-2 row-span-1 rounded-2xl overflow-hidden shadow-jubla">
+            <img src="/fotos/foto5.png" alt="Gruppe im Sommerlager" className="w-full h-full object-cover" />
+          </div>
         </motion.div>
 
         {/* Key info cards */}
@@ -267,7 +279,7 @@ export default function Sommerlager() {
           </div>
         </motion.div>
 
-        {/* Feature cards */}
+        {/* Feature cards + photo teaser */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {features.map((f, i) => {
             const Icon = f.icon
@@ -277,16 +289,43 @@ export default function Sommerlager() {
                 initial={{ opacity: 0, y: 40 }}
                 animate={inView ? { opacity: 1, y: 0 } : {}}
                 transition={{ delay: 0.1 * i + 0.5, duration: 0.6 }}
-                className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-6 hover:bg-white/15 transition-colors duration-300"
+                className="bg-white/10 border border-white/20 rounded-2xl p-6 hover:bg-white/15 transition-colors duration-300"
               >
-                <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-4" style={{ background: f.bg }}>
-                  <Icon size={22} style={{ color: f.color }} />
+                <div className="w-14 h-14 rounded-2xl flex items-center justify-center mb-4 -rotate-3 border-[3px]" style={{ background: f.bg, borderColor: f.color }}>
+                  <Icon size={24} style={{ color: f.color }} />
                 </div>
-                <h4 className="font-heading font-semibold text-white mb-2">{f.title}</h4>
+                <h4 className="font-heading font-bold text-white mb-2">{f.title}</h4>
                 <p className="font-body text-white/60 text-sm leading-relaxed">{f.desc}</p>
               </motion.div>
             )
           })}
+
+          <motion.div
+            initial={{ opacity: 0, y: 40 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
+            transition={{ delay: 0.1 * features.length + 0.5, duration: 0.6 }}
+          >
+            <Link
+              to="/bilder"
+              className="group relative flex flex-col justify-end h-full min-h-[160px] rounded-2xl overflow-hidden"
+            >
+              <img
+                src="/fotos/foto11.png"
+                alt="Lagerimpressionen"
+                className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-primary-dark/90 via-primary-dark/20 to-transparent" />
+              <div className="relative z-10 p-6">
+                <h4 className="font-heading font-semibold text-white mb-1 flex items-center gap-1.5">
+                  Lagerimpressionen
+                  <HiArrowRight className="transition-transform duration-300 group-hover:translate-x-1" size={16} />
+                </h4>
+                <p className="font-body text-white/70 text-sm leading-relaxed">
+                  Fotos und Erinnerungen aus unseren Lagern.
+                </p>
+              </div>
+            </Link>
+          </motion.div>
         </div>
 
       </div>

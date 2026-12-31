@@ -7,6 +7,10 @@ export default function WerSindWir() {
       <PageHeader
         title="Wer sind wir?"
         subtitle="Mehr als ein Verein – eine Gemeinschaft fürs Leben."
+        image="/fotos/foto11.png"
+        imagePosition="center 60%"
+        accent="#2D3491"
+        align="left"
       />
       <AboutUs />
     </main>

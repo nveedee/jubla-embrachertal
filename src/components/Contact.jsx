@@ -53,9 +53,10 @@ function ContactCard({ person, index, inView }) {
       initial={{ opacity: 0, y: 30 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
       transition={{ delay: index * 0.15, duration: 0.6 }}
-      className="bg-white rounded-3xl p-8 shadow-jubla hover:shadow-jubla-lg transition-all duration-300 flex flex-col items-center text-center"
+      whileHover={{ y: -6, rotate: 0, scale: 1.03 }}
+      className={`bg-white rounded-3xl p-8 border-[3px] border-jubla-dark/80 shadow-sticker transition-all duration-300 flex flex-col items-center text-center ${index % 2 === 0 ? '-rotate-2' : 'rotate-2'}`}
     >
-      <div className="w-24 h-24 rounded-full overflow-hidden mb-4 ring-4 ring-jubla-light">
+      <div className="w-24 h-24 rounded-full overflow-hidden mb-4 ring-[3px] ring-accent/50">
         {!imgError ? (
           <img
             src={`/${person.image}`}
@@ -113,9 +114,11 @@ export default function Contact() {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <span className="tag mb-4">Kontakt</span>
-          <h2 className="section-title mb-4">Melde dich bei uns!</h2>
-          <p className="section-subtitle max-w-2xl mx-auto">
+          <span className="inline-block bg-earth text-white font-heading font-bold text-sm px-4 py-1.5 rounded-full rotate-2 shadow-sticker mb-5">
+            ✦ Kontakt
+          </span>
+          <h2 className="font-heading font-extrabold text-4xl md:text-6xl text-primary leading-none mb-4">Melde dich bei uns!</h2>
+          <p className="font-body font-semibold text-jubla-dark/70 text-lg max-w-2xl mx-auto">
             Zögere nicht, uns zu kontaktieren! Wir freuen uns auf deine Nachricht –
             ob Fragen, Ideen oder Anmeldungen.
           </p>

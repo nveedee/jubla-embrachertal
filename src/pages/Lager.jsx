@@ -7,8 +7,10 @@ export default function Lager() {
       <PageHeader
         title="Sommerlager"
         subtitle="Das unvergesslichste Erlebnis des Jahres – zwei Wochen Abenteuer in den Alpen."
-        emoji="⛺"
-        waveFill="#283583"
+        waveFill="#2D3491"
+        image="/hero.jpg"
+        imagePosition="center 35%"
+        accent="#232a75"
       />
       <Sommerlager />
     </main>

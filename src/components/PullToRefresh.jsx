@@ -59,7 +59,7 @@ export default function PullToRefresh() {
     >
       <motion.div
         style={{ opacity, scale }}
-        className="bg-[#283583] text-white rounded-full w-10 h-10 flex items-center justify-center shadow-lg"
+        className="bg-[#2D3491] text-white rounded-full w-10 h-10 flex items-center justify-center shadow-lg"
       >
         {isRefreshing ? (
           <motion.div

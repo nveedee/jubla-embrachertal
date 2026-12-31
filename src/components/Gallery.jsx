@@ -11,6 +11,16 @@ const galleryItems = Array.from({ length: FOTO_COUNT }, (_, i) => ({
   image: `foto${i + 1}.png`,
 }))
 
+// Highlight tiles (by 1-indexed photo id) span two columns/rows in the editorial grid
+const HIGHLIGHT_IDS = [1, 9]
+const TALL_IDS = [5, 11]
+
+function tileClass(id) {
+  if (HIGHLIGHT_IDS.includes(id)) return 'col-span-2 row-span-2'
+  if (TALL_IDS.includes(id)) return 'row-span-2'
+  return ''
+}
+
 function GalleryItem({ item, onClick, index, inView }) {
   const [hovered, setHovered] = useState(false)
   const [imgError, setImgError] = useState(false)
@@ -22,8 +32,8 @@ function GalleryItem({ item, onClick, index, inView }) {
       initial={{ opacity: 0, scale: 0.95 }}
       animate={inView ? { opacity: 1, scale: 1 } : {}}
       transition={{ delay: index * 0.05, duration: 0.4 }}
-      whileHover={{ scale: 1.02 }}
-      className="relative overflow-hidden rounded-2xl cursor-pointer group bg-jubla-light"
+      whileHover={{ scale: 1.03, rotate: 0 }}
+      className={`relative overflow-hidden rounded-3xl cursor-pointer group bg-white border-[3px] border-jubla-dark/80 shadow-sticker h-full min-h-[140px] ${tileClass(item.id)} ${item.id % 2 ? 'rotate-1' : '-rotate-1'}`}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       onClick={() => onClick(item.id)}
@@ -111,7 +121,7 @@ export default function Gallery() {
   const nextItem = () => setLightboxIndex(i => (i + 1) % galleryItems.length)
 
   return (
-    <section id="galerie" className="py-24 bg-white relative overflow-hidden">
+    <section id="galerie" className="py-24 bg-jubla-cream relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" ref={ref}>
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -119,23 +129,24 @@ export default function Gallery() {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <span className="tag mb-4">Eindrücke</span>
-          <h2 className="section-title mb-4">Galerie</h2>
-          <p className="section-subtitle max-w-2xl mx-auto">
+          <span className="inline-block bg-secondary text-white font-heading font-bold text-sm px-4 py-1.5 rounded-full -rotate-2 shadow-sticker mb-5">
+            ✦ Eindrücke
+          </span>
+          <h2 className="font-heading font-extrabold text-4xl md:text-6xl text-primary leading-none mb-4">Galerie</h2>
+          <p className="font-body font-semibold text-jubla-dark/70 text-lg max-w-2xl mx-auto">
             Einblicke in unsere unvergesslichen Momente – Lager, Ausflüge und gemeinsame Abenteuer.
           </p>
         </motion.div>
 
-        <div className="columns-2 md:columns-3 lg:columns-4 gap-4 space-y-4">
+        <div className="grid grid-cols-2 md:grid-cols-4 auto-rows-[140px] md:auto-rows-[160px] gap-4">
           {galleryItems.map((item, i) => (
-            <div key={item.id} className="break-inside-avoid">
-              <GalleryItem
-                item={item}
-                onClick={openLightbox}
-                index={i}
-                inView={inView}
-              />
-            </div>
+            <GalleryItem
+              key={item.id}
+              item={item}
+              onClick={openLightbox}
+              index={i}
+              inView={inView}
+            />
           ))}
         </div>
 

@@ -7,8 +7,9 @@ export default function Kontakt() {
       <PageHeader
         title="Kontakt"
         subtitle="Wir freuen uns auf deine Nachricht!"
-        emoji="📬"
-        waveFill="#F8FAFC"
+        waveFill="#EFE7D6"
+        accent="#4A7C59"
+        align="left"
       />
       <Contact />
     </main>

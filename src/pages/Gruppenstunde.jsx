@@ -8,36 +8,46 @@ const groups = [
     name: 'Jublinis',
     age: '1. Kindergarten – 1. Klasse',
     note: 'Nach Absprache früher möglich',
-    color: '#283583',
+    color: '#2D3491',
     leaders: ['Tina', 'Noel', 'Nina'],
+    photo: '/fotos/foto1.png',
+    rotate: '-rotate-1',
   },
   {
     name: 'Wülchli',
     age: '2. – 5. Klasse',
     note: 'Mädchengruppe',
-    color: '#2598D5',
+    color: '#4A7C59',
     leaders: ['Valentina', 'Seraina', 'Jay'],
+    photo: '/fotos/foto2.png',
+    rotate: 'rotate-1',
   },
   {
     name: 'Glitzer Füchsli',
     age: '2. – 5. Klasse',
     note: 'Mädchengruppe',
-    color: '#2598D5',
+    color: '#E6007E',
     leaders: ['Livia', 'Jil', 'Yannis'],
+    photo: '/fotos/foto5.png',
+    rotate: '-rotate-1',
   },
   {
     name: 'Kaugummischlangä',
     age: '2. – 5. Klasse',
     note: 'Jungsgruppe',
-    color: '#283583',
+    color: '#2D3491',
     leaders: ['Lars', 'Matteo', 'Marlon G.'],
+    photo: '/fotos/foto7.png',
+    rotate: 'rotate-1',
   },
   {
     name: '15ner',
     age: '6. Klasse – 3. Oberstufe',
     note: 'Für junge Jugendliche',
-    color: '#2598D5',
+    color: '#4A7C59',
     leaders: ['Melvin', 'Linus', 'Robin', 'Alisha', 'Marlon'],
+    photo: '/fotos/foto10.png',
+    rotate: '-rotate-1',
   },
 ]
 
@@ -47,7 +57,11 @@ export default function Gruppenstunde() {
       <PageHeader
         title="Gruppenstunde"
         subtitle="Alle zwei Wochen zusammen spielen, lachen und Freunde finden."
-        waveFill="#F8FAFC"
+        waveFill="#EFE7D6"
+        image="/fotos/foto7.png"
+        imagePosition="center 30%"
+        accent="#4A7C59"
+        align="left"
       />
 
       <section className="py-24 bg-jubla-light relative overflow-hidden">
@@ -58,75 +72,83 @@ export default function Gruppenstunde() {
 
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
 
-          {/* Info cards */}
+          {/* Info strip — one line instead of three separate cards */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="grid grid-cols-3 gap-4 mb-10"
+            className="bg-white rounded-2xl shadow-jubla px-6 py-4 mb-10 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6 text-center"
           >
             {[
               { icon: HiCalendar, label: 'Alle 2 Wochen', sub: 'Samstag, 14:00 – 16:00 Uhr' },
               { icon: HiCurrencyDollar, label: 'CHF 50.–', sub: 'Jahresbeitrag' },
               { icon: HiUserGroup, label: 'Alle willkommen', sub: '' },
             ].map(({ icon: Icon, label, sub }, i) => (
-              <motion.div
-                key={label}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.1 }}
-                className="bg-white rounded-2xl p-5 shadow-jubla text-center"
-              >
-                <Icon className="text-primary mx-auto mb-2" size={24} />
-                <p className="font-heading font-bold text-jubla-dark text-sm">{label}</p>
-                <p className="font-body text-jubla-gray text-xs mt-1">{sub}</p>
-              </motion.div>
+              <div key={label} className="flex items-center gap-2">
+                {i !== 0 && <span className="hidden sm:block w-px h-8 bg-gray-100 mr-4" />}
+                <Icon className="text-primary shrink-0" size={20} />
+                <div className="text-left">
+                  <p className="font-heading font-bold text-jubla-dark text-sm leading-snug">{label}</p>
+                  {sub && <p className="font-body text-jubla-gray text-xs">{sub}</p>}
+                </div>
+              </div>
             ))}
           </motion.div>
 
-          {/* Groups */}
+          {/* Groups — editorial photo cards, not a stat table */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.15 }}
-            className="bg-white rounded-3xl shadow-jubla p-8 mb-8"
+            className="mb-8"
           >
-            <h2 className="font-heading font-bold text-2xl text-primary mb-6">Unsere Gruppen</h2>
-            <div className="grid sm:grid-cols-2 gap-4">
+            <h2 className="font-heading font-bold text-2xl text-primary mb-2">Unsere Gruppen</h2>
+            <p className="font-body text-jubla-gray mb-6">Fünf Gruppen, ein Jahresprogramm voller Ideen.</p>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {groups.map((g, i) => (
                 <motion.div
                   key={g.name}
-                  initial={{ opacity: 0, x: -10 }}
-                  animate={{ opacity: 1, x: 0 }}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.08 + 0.2 }}
-                  className="rounded-2xl p-5 border-l-4 bg-jubla-light"
-                  style={{ borderColor: g.color }}
+                  whileHover={{ rotate: 0, y: -4 }}
+                  className={`group bg-white rounded-3xl border-[3px] border-jubla-dark/80 shadow-sticker hover:shadow-sticker-lg transition-all duration-300 overflow-hidden ${g.rotate}`}
                 >
-                  <h3 className="font-heading font-bold" style={{ color: g.color }}>
-                    {g.name}
-                  </h3>
-                  <p className="font-body text-jubla-dark text-sm mt-1">{g.age}</p>
-                  {g.note && <p className="font-body text-jubla-gray text-xs mt-0.5 italic">{g.note}</p>}
-                  <div className="flex flex-wrap gap-1.5 mt-3">
-                    {g.leaders.map(l => (
-                      <span
-                        key={l}
-                        className="text-xs font-body font-medium px-2.5 py-1 rounded-full text-white"
-                        style={{ backgroundColor: g.color }}
-                      >
-                        {l}
-                      </span>
-                    ))}
+                  <div className="relative h-40 overflow-hidden">
+                    <img
+                      src={g.photo}
+                      alt=""
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/0 to-transparent" />
+                    <h3 className="absolute bottom-3 left-4 font-heading font-bold text-lg text-white">
+                      {g.name}
+                    </h3>
                   </div>
-                  {g.pdf && (
-                    <button
-                      onClick={() => window.open(g.pdf, '_blank')}
-                      className="mt-4 flex items-center gap-2 bg-[#283583] hover:bg-[#1e2666] text-white font-heading font-semibold text-xs px-4 py-2 rounded-full transition-colors duration-200"
-                    >
-                      <HiDocumentText size={14} />
-                      Halbjahresprogramm ansehen
-                    </button>
-                  )}
+                  <div className="p-5">
+                    <p className="font-body text-jubla-dark text-sm">{g.age}</p>
+                    {g.note && <p className="font-body text-jubla-gray text-xs mt-0.5 italic">{g.note}</p>}
+                    <div className="flex flex-wrap gap-1.5 mt-3">
+                      {g.leaders.map(l => (
+                        <span
+                          key={l}
+                          className="text-xs font-body font-medium px-2.5 py-1 rounded-full text-white"
+                          style={{ backgroundColor: g.color }}
+                        >
+                          {l}
+                        </span>
+                      ))}
+                    </div>
+                    {g.pdf && (
+                      <button
+                        onClick={() => window.open(g.pdf, '_blank')}
+                        className="mt-4 flex items-center gap-2 bg-[#2D3491] hover:bg-[#232a75] text-white font-heading font-semibold text-xs px-4 py-2 rounded-full transition-colors duration-200"
+                      >
+                        <HiDocumentText size={14} />
+                        Halbjahresprogramm ansehen
+                      </button>
+                    )}
+                  </div>
                 </motion.div>
               ))}
             </div>

@@ -7,8 +7,11 @@ export default function TeamPage() {
       <PageHeader
         title="Team"
         subtitle="Die engagierten Leitenden hinter der Jubla Embrachertal."
-        emoji="👥"
-        waveFill="#F8FAFC"
+        waveFill="#EFE7D6"
+        image="/gruppenfoto.png"
+        imagePosition="center 25%"
+        accent="#2D3491"
+        align="left"
       />
       <TeamComponent />
     </main>

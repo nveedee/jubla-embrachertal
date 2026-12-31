@@ -4,16 +4,16 @@
     "icon": "users",
     "title": "Zusammen sein",
     "description": "Wir schaffen einen Ort der Zugehörigkeit. Gemeinsam lachen, spielen und wachsen – Freundschaften fürs Leben entstehen hier.",
-    "color": "#283583",
-    "bgColor": "#EEF0F9"
+    "color": "#2D3491",
+    "bgColor": "#EAEBF5"
   },
   {
     "id": 2,
     "icon": "vote",
     "title": "Mitbestimmen",
     "description": "Jede Stimme zählt. Kinder und Jugendliche gestalten ihre Jubla aktiv mit und übernehmen Verantwortung.",
-    "color": "#2598D5",
-    "bgColor": "#E8F5FB"
+    "color": "#4A7C59",
+    "bgColor": "#E8F0EA"
   },
   {
     "id": 3,
@@ -28,15 +28,15 @@
     "icon": "sparkles",
     "title": "Kreativ sein",
     "description": "Bauen, basteln, Theater spielen, singen – Kreativität kennt bei uns keine Grenzen.",
-    "color": "#283583",
-    "bgColor": "#EEF0F9"
+    "color": "#C8873A",
+    "bgColor": "#F7EEDF"
   },
   {
     "id": 5,
     "icon": "mountain",
     "title": "Natur erleben",
     "description": "Wandern, Lagerfeuer, Sterne beobachten – wir entdecken die Schönheit der Natur und lernen sie zu schützen.",
-    "color": "#2598D5",
-    "bgColor": "#E8F5FB"
+    "color": "#2D3491",
+    "bgColor": "#EAEBF5"
   }
 ]
